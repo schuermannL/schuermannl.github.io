@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI Infrastructure | Lennart Schürmann</title>
+    <link>https://schuermannl.github.io/tag/ai-infrastructure/</link>
+      <atom:link href="https://schuermannl.github.io/tag/ai-infrastructure/index.xml" rel="self" type="application/rss+xml" />
+    <description>AI Infrastructure</description>
+    <generator>Wowchemy (https://wowchemy.com)</generator><language>en-us</language><lastBuildDate>Thu, 05 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <image>
+      <url>https://schuermannl.github.io/media/icon_hua2ec155b4296a9c9791d015323e16eb5_11927_512x512_fill_lanczos_center_3.png</url>
+      <title>AI Infrastructure</title>
+      <link>https://schuermannl.github.io/tag/ai-infrastructure/</link>
+    </image>
+    
+    <item>
+      <title>Contesting AI Infrastructure</title>
+      <link>https://schuermannl.github.io/project/ai_resistance/</link>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>https://schuermannl.github.io/project/ai_resistance/</guid>
+      <description>&lt;p&gt;The expansion of artificial intelligence depends on physical infrastructure. Data centres need land, water and large amounts of energy, and their siting is decided by municipalities, provinces and permitting authorities. Across Europe, residents and civil society organisations have started to push back.&lt;/p&gt;
+&lt;p&gt;This project studies that contestation across three arenas. In the &lt;strong&gt;street&lt;/strong&gt;, citizens organise protests and local campaigns. In &lt;strong&gt;representative institutions&lt;/strong&gt;, they lobby municipal councils and parliaments. In &lt;strong&gt;courts and administration&lt;/strong&gt;, they file objections, submit public comments and challenge permits.&lt;/p&gt;
+&lt;p&gt;I ask three questions. When do opponents choose one arena over another? How do permitting authorities and courts respond? And how do citizens judge the legitimacy of each route?&lt;/p&gt;
+&lt;p&gt;Opposition frames vary. Some campaigns focus on resources such as water, energy and land. Others reject AI expansion as a whole. A third set of claims asks who benefits, contrasting foreign operators with local and national interests.&lt;/p&gt;
+&lt;h2 id=&#34;current-work&#34;&gt;Current work&lt;/h2&gt;
+&lt;p&gt;A pilot study in the Netherlands traces how opposition to data centres moves between protest, local politics and legal procedures.&lt;/p&gt;
+&lt;p&gt;A &lt;a href=&#34;https://www.eui.eu/research-hub?id=citizens-receptivity-to-representative-claims-by-non-elected-political-actors-a-multimodal-survey-experiment&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;survey experiment&lt;/a&gt;, funded by the European University Institute, examines how citizens in Germany evaluate actors who oppose data centres in different arenas. It is also part of my project &lt;a href=&#34;https://schuermannl.github.io/project/voices_beyond_ballots/&#34;&gt;Empowering Voices Beyond Ballots?&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
+  </channel>
+</rss>

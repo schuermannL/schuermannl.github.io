@@ -101,7 +101,7 @@ item:
   - certificate_url: 
     date_end: '2015-09-30'
     date_start: '2014-04-01'
-    description: 'Teaching Assistant to Teaching Assistant to Prof. Dr. Marita Jacob'
+    description: 'Teaching Assistant to Prof. Dr. Marita Jacob'
     organization: University of Cologne (DE)
     organization_url: 
     title: "Introduction to Statistics for Social Scientists (BA Tutorial)"

@@ -5,6 +5,8 @@ image:
   caption: "Source: created by author"
   focal_point: Smart
 links:
+  - name: EUI Research Hub
+    url: https://www.eui.eu/research-hub?id=citizens-receptivity-to-representative-claims-by-non-elected-political-actors-a-multimodal-survey-experiment
 #- icon: twitter
 #  icon_pack: fab
 #  name: Follow
@@ -32,5 +34,7 @@ To fully understand these dynamics, we currently lack systematic and rich data o
 
 Overall, _Voices-Beyond-Ballots_  offers ground-breaking combinations of the supply side (what protest actors say) and the demand side (how citizens receive) of representative claims by non-elected actors, and thus builds bridges between political representation, social movement and communication research. By surpassing the traditional politician-citizen paradigm, the project’s outcomes promise to enhance our comprehension of non-electoral representation in democracies.
 
-_Voices-Beyond-Ballots_ is funded through the [WZB Harvard Merit Fellowship 2025/26](https://ces.fas.harvard.edu/people/lennart-schuermann) and a [DAAD PRIME Grant](https://www.daad.de/en/studying-in-germany/scholarships/daad-funding-programmes/prime/prime-fellows-202324/). The research project will run from January 2025 until December 2026 and will be conducted at Harvard University, the European University Institute, the Free University of Berlin, and the WZB Berlin Social Science Center.
+In a current survey experiment, funded by the European University Institute, I test when citizens accept representative claims by actors who oppose AI data centres in the street, in courts and in parliament.
+
+_Voices-Beyond-Ballots_ is funded through the [WZB Harvard Merit Fellowship 2025/26](https://ces.fas.harvard.edu/people/lennart-schuermann) and a [DAAD PRIME Grant](https://www.daad.de/en/studying-in-germany/scholarships/daad-funding-programmes/prime/prime-fellows-202324/). The research project will run from January 2025 until June 2027 and will be conducted at Harvard University, the European University Institute, the Free University of Berlin, and the WZB Berlin Social Science Center.
 

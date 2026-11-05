@@ -2,21 +2,21 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Lennart Schürmann</title>
-    <link>https://example.com/</link>
-      <atom:link href="https://example.com/index.xml" rel="self" type="application/rss+xml" />
+    <link>https://schuermannl.github.io/</link>
+      <atom:link href="https://schuermannl.github.io/index.xml" rel="self" type="application/rss+xml" />
     <description>Lennart Schürmann</description>
     <generator>Wowchemy (https://wowchemy.com)</generator><language>en-us</language><lastBuildDate>Sat, 01 Jun 2030 13:00:00 +0000</lastBuildDate>
     <image>
-      <url>https://example.com/media/icon_hua2ec155b4296a9c9791d015323e16eb5_11927_512x512_fill_lanczos_center_3.png</url>
+      <url>https://schuermannl.github.io/media/icon_hua2ec155b4296a9c9791d015323e16eb5_11927_512x512_fill_lanczos_center_3.png</url>
       <title>Lennart Schürmann</title>
-      <link>https://example.com/</link>
+      <link>https://schuermannl.github.io/</link>
     </image>
     
     <item>
       <title>Example Talk</title>
-      <link>https://example.com/talk/example-talk/</link>
+      <link>https://schuermannl.github.io/talk/example-talk/</link>
       <pubDate>Sat, 01 Jun 2030 13:00:00 +0000</pubDate>
-      <guid>https://example.com/talk/example-talk/</guid>
+      <guid>https://schuermannl.github.io/talk/example-talk/</guid>
       <description>&lt;div class=&#34;alert alert-note&#34;&gt;
   &lt;div&gt;
     Click on the &lt;strong&gt;Slides&lt;/strong&gt; button above to view the built-in slides feature.
@@ -33,95 +33,111 @@
     </item>
     
     <item>
+      <title>Contesting AI Infrastructure</title>
+      <link>https://schuermannl.github.io/project/ai_resistance/</link>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>https://schuermannl.github.io/project/ai_resistance/</guid>
+      <description>&lt;p&gt;The expansion of artificial intelligence depends on physical infrastructure. Data centres need land, water and large amounts of energy, and their siting is decided by municipalities, provinces and permitting authorities. Across Europe, residents and civil society organisations have started to push back.&lt;/p&gt;
+&lt;p&gt;This project studies that contestation across three arenas. In the &lt;strong&gt;street&lt;/strong&gt;, citizens organise protests and local campaigns. In &lt;strong&gt;representative institutions&lt;/strong&gt;, they lobby municipal councils and parliaments. In &lt;strong&gt;courts and administration&lt;/strong&gt;, they file objections, submit public comments and challenge permits.&lt;/p&gt;
+&lt;p&gt;I ask three questions. When do opponents choose one arena over another? How do permitting authorities and courts respond? And how do citizens judge the legitimacy of each route?&lt;/p&gt;
+&lt;p&gt;Opposition frames vary. Some campaigns focus on resources such as water, energy and land. Others reject AI expansion as a whole. A third set of claims asks who benefits, contrasting foreign operators with local and national interests.&lt;/p&gt;
+&lt;h2 id=&#34;current-work&#34;&gt;Current work&lt;/h2&gt;
+&lt;p&gt;A pilot study in the Netherlands traces how opposition to data centres moves between protest, local politics and legal procedures.&lt;/p&gt;
+&lt;p&gt;A &lt;a href=&#34;https://www.eui.eu/research-hub?id=citizens-receptivity-to-representative-claims-by-non-elected-political-actors-a-multimodal-survey-experiment&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;survey experiment&lt;/a&gt;, funded by the European University Institute, examines how citizens in Germany evaluate actors who oppose data centres in different arenas. It is also part of my project &lt;a href=&#34;https://schuermannl.github.io/project/voices_beyond_ballots/&#34;&gt;Empowering Voices Beyond Ballots?&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
       <title>Protest and the rise of left-nationalist challengers: evidence from Germany</title>
-      <link>https://example.com/publication/sms_2025/</link>
+      <link>https://schuermannl.github.io/publication/sms_2025/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0000</pubDate>
-      <guid>https://example.com/publication/sms_2025/</guid>
+      <guid>https://schuermannl.github.io/publication/sms_2025/</guid>
       <description></description>
     </item>
     
     <item>
       <title>How Confrontational Protest Shapes Public Opinion: Experimental Evidence from Climate Mobilization</title>
-      <link>https://example.com/publication/politicalbehavior_2026/</link>
+      <link>https://schuermannl.github.io/publication/politicalbehavior_2026/</link>
       <pubDate>Wed, 06 May 2026 00:00:00 +0000</pubDate>
-      <guid>https://example.com/publication/politicalbehavior_2026/</guid>
+      <guid>https://schuermannl.github.io/publication/politicalbehavior_2026/</guid>
       <description></description>
     </item>
     
     <item>
       <title>Street mobilisation during election campaigns in multilevel systems: a supply–demand analysis</title>
-      <link>https://example.com/publication/wep_2026/</link>
+      <link>https://schuermannl.github.io/publication/wep_2026/</link>
       <pubDate>Thu, 05 Mar 2026 00:00:00 +0000</pubDate>
-      <guid>https://example.com/publication/wep_2026/</guid>
+      <guid>https://schuermannl.github.io/publication/wep_2026/</guid>
       <description></description>
     </item>
     
     <item>
       <title>Location matters! Geospatial dynamics of MP responses to Covid-19 protests in multilevel systems</title>
-      <link>https://example.com/publication/ejpr_2024/</link>
+      <link>https://schuermannl.github.io/publication/ejpr_2024/</link>
       <pubDate>Sun, 25 May 2025 00:00:00 +0000</pubDate>
-      <guid>https://example.com/publication/ejpr_2024/</guid>
+      <guid>https://schuermannl.github.io/publication/ejpr_2024/</guid>
       <description></description>
     </item>
     
     <item>
       <title>How anti-racist protests influence pro- and anti-migration voting behavior: Evidence from national and European elections</title>
-      <link>https://example.com/publication/wzbdiscussion_2025/</link>
+      <link>https://schuermannl.github.io/publication/wzbdiscussion_2025/</link>
       <pubDate>Fri, 17 Jan 2025 00:00:00 +0000</pubDate>
-      <guid>https://example.com/publication/wzbdiscussion_2025/</guid>
+      <guid>https://schuermannl.github.io/publication/wzbdiscussion_2025/</guid>
       <description></description>
     </item>
     
     <item>
       <title>Empowering Voices Beyond Ballots?</title>
-      <link>https://example.com/project/voices_beyond_ballots/</link>
+      <link>https://schuermannl.github.io/project/voices_beyond_ballots/</link>
       <pubDate>Wed, 15 Jan 2025 00:00:00 +0000</pubDate>
-      <guid>https://example.com/project/voices_beyond_ballots/</guid>
+      <guid>https://schuermannl.github.io/project/voices_beyond_ballots/</guid>
       <description>&lt;p&gt;Many diagnose that representative democracy is in a state of crisis, with an increasing alienation between citizens and elected representatives. In this crisis of representation, other political actors, such as protest activists, enter the stage and increasingly claim to represent either parts of the electorate or subjects without formal representation. One example are the environmentalist activists from the Last Generation who declared to speak on behalf of both the entire humanity and nature. Another example is the xenophobic movement PEGIDA, who publicly stated they speak for the entire ’German people.’ Such actors have no official electoral mandate and selfauthorize their representative claims. &lt;em&gt;Voices-Beyond-Ballots&lt;/em&gt;  will extend established theories of political representation and employ innovative empirical approaches to (1) identify the circumstances under which these self- authorized political actors use such representative claims, (2) elucidate how self-authorized and elected actors use representative claims differently, (3) and analyze the factors influencing citizens’ receptivity to these claims.&lt;/p&gt;
 &lt;p&gt;I expect non-elected actors to increasingly use representative claims, particularly to speak for those who have no other voice in politics. Furthermore, I expect that people do actually accept such claims from non-elected actors, yet more if they refer to people (e.g. future generations) or subjects (e.g. nature) that have no formal representation in politics. At the same time, such claims-making might also undermine people’s beliefs in representative claims by elected officials. Whether this development is good or bad news for representative democracy, as we know, remains thus an open question that &lt;em&gt;Voices-Beyond-Ballots&lt;/em&gt;  will further illuminate.&lt;/p&gt;
 &lt;p&gt;To fully understand these dynamics, we currently lack systematic and rich data on representative claims by non- elected political actors. Therefore a key ambition of &lt;em&gt;Voices-Beyond-Ballots&lt;/em&gt;  is to provide unique data of representative claims by protest activists based on video-enhanced protest event data from German protests from the beginning of the Great Recession in 2008 until 2023. This dataset combines classical protest event analysis with video and text data of the speeches made at protest events. In a second step &lt;em&gt;Voices-Beyond-Ballots&lt;/em&gt;  analyzes the citizens’ receptivity to these claims. To measure them, &lt;em&gt;Voices-Beyond-Ballots&lt;/em&gt;  will use survey experiments in which citizens are presented with varying representative claims by non-elected and elected actors to measure how citizens perceive these claims. All collected data will be made publicly available.&lt;/p&gt;
 &lt;p&gt;Overall, &lt;em&gt;Voices-Beyond-Ballots&lt;/em&gt;  offers ground-breaking combinations of the supply side (what protest actors say) and the demand side (how citizens receive) of representative claims by non-elected actors, and thus builds bridges between political representation, social movement and communication research. By surpassing the traditional politician-citizen paradigm, the project’s outcomes promise to enhance our comprehension of non-electoral representation in democracies.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Voices-Beyond-Ballots&lt;/em&gt; is funded through the &lt;a href=&#34;https://ces.fas.harvard.edu/people/lennart-schuermann&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;WZB Harvard Merit Fellowship 2025/26&lt;/a&gt; and a &lt;a href=&#34;https://www.daad.de/en/studying-in-germany/scholarships/daad-funding-programmes/prime/prime-fellows-202324/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;DAAD PRIME Grant&lt;/a&gt;. The research project will run from January 2025 until December 2026 and will be conducted at Harvard University, the European University Institute, the Free University of Berlin, and the WZB Berlin Social Science Center.&lt;/p&gt;
+&lt;p&gt;In a current survey experiment, funded by the European University Institute, I test when citizens accept representative claims by actors who oppose AI data centres in the street, in courts and in parliament.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Voices-Beyond-Ballots&lt;/em&gt; is funded through the &lt;a href=&#34;https://ces.fas.harvard.edu/people/lennart-schuermann&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;WZB Harvard Merit Fellowship 2025/26&lt;/a&gt; and a &lt;a href=&#34;https://www.daad.de/en/studying-in-germany/scholarships/daad-funding-programmes/prime/prime-fellows-202324/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;DAAD PRIME Grant&lt;/a&gt;. The research project will run from January 2025 until June 2027 and will be conducted at Harvard University, the European University Institute, the Free University of Berlin, and the WZB Berlin Social Science Center.&lt;/p&gt;
 </description>
     </item>
     
     <item>
       <title>The impact of local protests on political elite communication: evidence from Fridays for Future in Germany</title>
-      <link>https://example.com/publication/jepop_2023/</link>
+      <link>https://schuermannl.github.io/publication/jepop_2023/</link>
       <pubDate>Sat, 06 Jul 2024 00:00:00 +0000</pubDate>
-      <guid>https://example.com/publication/jepop_2023/</guid>
+      <guid>https://schuermannl.github.io/publication/jepop_2023/</guid>
       <description></description>
     </item>
     
     <item>
       <title>Modulation of Democracy: Partisan Communication During and After Election Campaigns</title>
-      <link>https://example.com/publication/bjpols_2023/</link>
+      <link>https://schuermannl.github.io/publication/bjpols_2023/</link>
       <pubDate>Thu, 11 Apr 2024 00:00:00 +0000</pubDate>
-      <guid>https://example.com/publication/bjpols_2023/</guid>
+      <guid>https://schuermannl.github.io/publication/bjpols_2023/</guid>
       <description></description>
     </item>
     
     <item>
       <title>Do competitive districts get more political attention? Strategic use of geographic representation during campaign and non-campaign periods</title>
-      <link>https://example.com/publication/electoralstudies_2023/</link>
+      <link>https://schuermannl.github.io/publication/electoralstudies_2023/</link>
       <pubDate>Fri, 10 Feb 2023 00:00:00 +0000</pubDate>
-      <guid>https://example.com/publication/electoralstudies_2023/</guid>
+      <guid>https://schuermannl.github.io/publication/electoralstudies_2023/</guid>
       <description></description>
     </item>
     
     <item>
       <title>Who Represents the Constituency? Online Political Communication by Members of Parliament in the German Mixed-Member Electoral System</title>
-      <link>https://example.com/publication/lsq_2022/</link>
+      <link>https://schuermannl.github.io/publication/lsq_2022/</link>
       <pubDate>Fri, 10 Feb 2023 00:00:00 +0000</pubDate>
-      <guid>https://example.com/publication/lsq_2022/</guid>
+      <guid>https://schuermannl.github.io/publication/lsq_2022/</guid>
       <description></description>
     </item>
     
     <item>
       <title>Political Protest and Radicalization</title>
-      <link>https://example.com/project/protestmonitoring/</link>
+      <link>https://schuermannl.github.io/project/protestmonitoring/</link>
       <pubDate>Sun, 01 Jan 2023 00:00:00 +0000</pubDate>
-      <guid>https://example.com/project/protestmonitoring/</guid>
+      <guid>https://schuermannl.github.io/project/protestmonitoring/</guid>
       <description>&lt;p&gt;Since the 1990s, the protest scene in Germany has been shaped by issues such as migration, the environment and welfare. These issues have often led to violent mobilisations and counter-mobilisations on the streets. The aim of the WZB ProtestMonitoring is to monitor the German protest landscape in a systematic way. On an ongoing basis, we analyse the temporal and spatial contexts of protest events, the discursive opportunity structures of protest, as well as the radicalisation processes of individual protest actors.&lt;/p&gt;
 &lt;p&gt;Methodologically, our project is based on a comprehensive data collection, which comprises three closely related collection instruments: First, we systematically analyse protest events since the 1950s (including form of protest, place, time, number of participants and issues). This is retrospectively linked to the Prodat dataset. Second, we examine public debates in the context of protest events and political violence, as well as long-term dynamics of radicalisation in the public sphere. Third, we analyse the profiles of radical protest actors and their socio-structural characteristics. Empirically, the project combines automated and manual methods of quantitative content analysis based on media coverage in national and regional newspapers as well as biographical and social network data.&lt;/p&gt;
 &lt;p&gt;The project is part of the top research cluster &lt;a href=&#34;https://www.motra.info/en/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;&lt;em&gt;Monitoring System and Transfer Platform Radicalization&lt;/em&gt;&lt;/a&gt; (MOTRA), a project funded by the German Federal Ministry of Education and Research and the Federal Ministry of the Interior in the context of civil security research. At the WZB, the Centre for Civil Society Research and the Department of Migration, Integration, Transnationalisation are involved.&lt;/p&gt;
@@ -131,9 +147,9 @@
     
     <item>
       <title>Welcome to Wowchemy, the website builder for Hugo</title>
-      <link>https://example.com/post/getting-started/</link>
+      <link>https://schuermannl.github.io/post/getting-started/</link>
       <pubDate>Sun, 13 Dec 2020 00:00:00 +0000</pubDate>
-      <guid>https://example.com/post/getting-started/</guid>
+      <guid>https://schuermannl.github.io/post/getting-started/</guid>
       <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;The Wowchemy website builder for Hugo, along with its starter templates, is designed for professional creators, educators, and teams/organizations - although it can be used to create any kind of site&lt;/li&gt;
@@ -210,9 +226,9 @@
     
     <item>
       <title>Hello R Markdown</title>
-      <link>https://example.com/post/2020-12-01-r-rmarkdown/</link>
+      <link>https://schuermannl.github.io/post/2020-12-01-r-rmarkdown/</link>
       <pubDate>Tue, 01 Dec 2020 21:13:14 -0500</pubDate>
-      <guid>https://example.com/post/2020-12-01-r-rmarkdown/</guid>
+      <guid>https://schuermannl.github.io/post/2020-12-01-r-rmarkdown/</guid>
       <description>
 
 
@@ -249,7 +265,7 @@ pie(
   init.angle = -50, border = NA
 )&lt;/code&gt;&lt;/pre&gt;
 &lt;div class=&#34;figure&#34;&gt;&lt;span style=&#34;display:block;&#34; id=&#34;fig:pie&#34;&gt;&lt;/span&gt;
-&lt;img src=&#34;https://example.com/post/2020-12-01-r-rmarkdown/index.en_files/figure-html/pie-1.png&#34; alt=&#34;A fancy pie chart.&#34; width=&#34;672&#34; /&gt;
+&lt;img src=&#34;https://schuermannl.github.io/post/2020-12-01-r-rmarkdown/index.en_files/figure-html/pie-1.png&#34; alt=&#34;A fancy pie chart.&#34; width=&#34;672&#34; /&gt;
 &lt;p class=&#34;caption&#34;&gt;
 Figure 1: A fancy pie chart.
 &lt;/p&gt;
@@ -260,9 +276,9 @@ Figure 1: A fancy pie chart.
     
     <item>
       <title>Political Representation and Protest Politics in European Democracies</title>
-      <link>https://example.com/project/protest_representation/</link>
+      <link>https://schuermannl.github.io/project/protest_representation/</link>
       <pubDate>Tue, 01 Oct 2019 00:00:00 +0000</pubDate>
-      <guid>https://example.com/project/protest_representation/</guid>
+      <guid>https://schuermannl.github.io/project/protest_representation/</guid>
       <description>&lt;p&gt;Looking at the newspapers in recent years, one topic seemed to be omnipresent - political protest. Street mobilization constitutes an integral part of political participation in representative democracies nowadays. Yet, to what extent can protests influence politics in representative democracies? And which political actors represent the interests of these protests?&lt;/p&gt;
 &lt;p&gt;My dissertation explores these questions by examining protests and their representation in European democracies in an empirical-analytical way. My dissertation topic is thus situated at the intersection of social movement and representative democracy literature. It consists of four interrelated individual projects that make theoretical contributions and methodological innovations in the research area of the political representation of protest.&lt;/p&gt;
 &lt;p&gt;The main focus of my dissertation lies in the interaction between civil society actors (with a particular focus on protest movements) and political actors of the representative-electoral systems (with a specific emphasis on parties and MPs). Historically, political representation is geographically bound as representatives are elected in territorial districts with the right to vote defined by geographical borders. In European democracies, this centuries ago established system is still in place nowadays, albeit in certain varieties with several adjustments. Even in more flexible electoral systems, the geographic borders of the districts define who can vote and who is excluded from voting rights. Political representation is therefore per definition restricted to territorial communities and thus defined by borders. However, civil society increasingly organizes transnationally in the European context, thus transcending national and administrative borders.&lt;/p&gt;
@@ -274,9 +290,9 @@ Figure 1: A fancy pie chart.
     
     <item>
       <title>Slides</title>
-      <link>https://example.com/slides/example/</link>
+      <link>https://schuermannl.github.io/slides/example/</link>
       <pubDate>Tue, 05 Feb 2019 00:00:00 +0000</pubDate>
-      <guid>https://example.com/slides/example/</guid>
+      <guid>https://schuermannl.github.io/slides/example/</guid>
       <description>&lt;h1 id=&#34;create-slides-in-markdown-with-wowchemy&#34;&gt;Create slides in Markdown with Wowchemy&lt;/h1&gt;
 &lt;p&gt;&lt;a href=&#34;https://wowchemy.com/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Wowchemy&lt;/a&gt; | &lt;a href=&#34;https://owchemy.com/docs/managing-content/#create-slides&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Documentation&lt;/a&gt;&lt;/p&gt;
 &lt;hr&gt;
@@ -399,9 +415,9 @@ $$&lt;/p&gt;
     
     <item>
       <title></title>
-      <link>https://example.com/admin/config.yml</link>
+      <link>https://schuermannl.github.io/admin/config.yml</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>https://example.com/admin/config.yml</guid>
+      <guid>https://schuermannl.github.io/admin/config.yml</guid>
       <description></description>
     </item>
     
