@@ -287,3 +287,23 @@ h1.title, #title-block-header h1 { font-weight: 300; }
 /* No faux bold: Roboto is loaded in 100/300/400/500 only, so every heading and bold text uses 500 at most (LB 14 Dec) */
 h3, h4, h5, h6, .h3, .h4, .h5, .h6 { font-weight: 500; }
 b, strong, th, dt { font-weight: 500; }
+
+/* Home: section buttons for phones/tablets, where the menu is collapsed (LB 14 Dec); hidden on desktop, where the navbar shows them */
+.nav-buttons { margin: .2rem 0 1rem; }
+/* shown at all widths (LB 14 Dec) */
+
+/* Pills never break inside; a whole pill moves to the next row instead (LB 14 Dec) */
+.btn-row a, .chip, .tag, .filter-bar button, .filter-btns button { white-space: nowrap; display: inline-block; }
+.badge-award { display: inline-block; max-width: 100%; }
+.chips, .btn-row, .filter-btns { flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .filter-label { width: 100%; margin-bottom: .1rem; }
+  .filter-btns { display: flex; gap: .45rem; }
+}
+.filter-btns { max-width: 100%; }
+.badge-award { border-radius: 14px; }
+@media (max-width: 600px) {
+  .filter-row { grid-template-columns: 1fr; gap: .35rem; }
+  .filter-label { padding-top: 0; }
+}
+.filter-btns { min-width: 0; }
