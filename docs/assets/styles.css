@@ -1,0 +1,289 @@
+/* ---------- Base ---------- */
+html, body { overflow-x: clip; }
+:root {
+  --burgundy: #7A1F1F;
+  --panel: #F3E9E8;
+  --soft: #7A7A7A;
+  --line: #e7dcdb;
+}
+strong, b { font-weight: 500; }
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+h2 { margin-top: 3rem; font-weight: 400; letter-spacing: -.01em; }
+.navbar { border-bottom: 1px solid var(--line); }
+.navbar-brand { font-weight: 400; }
+.nav-link { font-size: .92rem; }
+.muted { color: var(--soft); }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .12em;
+  font-size: .75rem; font-weight: 500; color: var(--burgundy);
+  margin-bottom: .3rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid; gap: 1.5rem; align-items: center;
+  padding: 2.5rem 0 3rem;
+}
+.hero img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 300; margin: 0 0 .3rem; }
+.hero .role { color: var(--soft); font-size: .95rem; margin: 0 0 1.2rem; }
+.hero .line { font-size: 1.25rem; line-height: 1.55; max-width: 42rem; margin: 0 0 1.4rem; }
+.hero .line em { font-style: normal; color: var(--burgundy); font-weight: 400; }
+.hero .links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .9rem; }
+.hero .links a { color: var(--soft); }
+.hero .links a:hover { color: var(--burgundy); }
+.btn-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.btn-row a {
+  border: 1px solid var(--burgundy); border-radius: 999px;
+  padding: .35rem 1rem; font-size: .88rem; color: var(--burgundy);
+}
+.btn-row a.solid { background: var(--burgundy); color: #fff; }
+.btn-row a:hover { text-decoration: none; opacity: .85; }
+@media (min-width: 768px) {
+  .hero { grid-template-columns: 180px 1fr; gap: 2.5rem; }
+  .hero img { width: 180px; height: 180px; }
+}
+
+/* ---------- Agenda cards ---------- */
+.agenda { display: grid; gap: 1.2rem; margin: 1.5rem 0 1rem; }
+@media (min-width: 900px) { .agenda { grid-template-columns: repeat(2, 1fr); } }
+.agenda-card {
+  background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--burgundy);
+  border-radius: 6px; padding: 1.3rem 1.4rem 1rem;
+}
+.agenda-card h3 { font-size: 1.2rem; font-weight: 400; margin: 0 0 .4rem; }
+.agenda-card > p { color: #444; font-size: .95rem; }
+.agenda-card ul { list-style: none; padding: 0; margin: .8rem 0 0; border-top: 1px solid var(--line); }
+.agenda-card li { padding: .45rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.agenda-card li:last-child { border-bottom: 0; }
+
+/* labels: [story]{.tag .story} */
+.tag {
+  display: inline-block; margin-left: .35rem; padding: .05rem .5rem;
+  border-radius: 999px; font-size: .7rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .06em; vertical-align: 1px; line-height: 1.5; height: auto; white-space: nowrap;
+}
+.tag.t-story    { background: var(--burgundy); color: #fff; }
+.tag.t-progress { background: var(--panel); color: var(--burgundy); }
+.tag.t-wp       { border: 1px solid var(--soft); color: var(--soft); }
+.tag.t-pub      { border: 1px solid var(--burgundy); color: var(--burgundy); }
+
+/* ---------- About with read-more ---------- */
+.about { max-width: 46rem; }
+details.more summary {
+  cursor: pointer; color: var(--burgundy); font-weight: 400; margin: .5rem 0 1rem;
+  list-style: none;
+}
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::after { content: " ↓"; }
+details.more[open] summary::after { content: " ↑"; }
+
+/* ---------- Lists: publications, teaching, services ---------- */
+.pub { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.pub .title { font-weight: 400; }
+.pub .meta { color: var(--soft); font-size: .9rem; }
+.pub details summary { cursor: pointer; color: var(--burgundy); font-size: .85rem; }
+.pub details p { font-size: .92rem; color: #444; margin-top: .5rem; }
+
+.services { display: grid; gap: 1rem; margin: 1.2rem 0; }
+@media (min-width: 900px) { .services { grid-template-columns: repeat(2, 1fr); } }
+.service { background: #fff; border: 1px solid var(--burgundy); border-radius: 6px; padding: 1.1rem 1.3rem; }
+.service h3 { font-size: 1.05rem; font-weight: 500; color: var(--burgundy); margin: 0 0 .4rem; }
+.service p { margin: 0 0 .4rem; font-size: .95rem; }
+.service .example { color: var(--soft); font-size: .88rem; }
+
+/* ---------- Stories ---------- */
+.story-list .story-item { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+.story-item h3 { margin: 0 0 .3rem; font-size: 1.2rem; font-weight: 400; }
+.takeaway {
+  border-left: 3px solid var(--burgundy); background: var(--panel);
+  padding: .9rem 1.2rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0;
+}
+
+/* ---------- Drafting aid: red text = LB must check/fill ---------- */
+.todo { color: #c00000; }
+
+/* ---------- Touches borrowed from zethisaksson.github.io, kept light ---------- */
+/* sticky, slightly see-through navbar */
+.navbar { background: rgba(255,255,255,.88) !important; backdrop-filter: saturate(140%) blur(8px); }
+/* faint burgundy grid behind the hero, fading out to the left */
+.hero { position: relative; }
+.hero::before {
+  content: ""; position: absolute; inset: -1rem -2rem; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(122,31,31,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122,31,31,.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(60% 90% at 75% 20%, #000 0%, transparent 70%);
+          mask-image: radial-gradient(60% 90% at 75% 20%, #000 0%, transparent 70%);
+}
+/* gentle fade-in on load */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.hero, .agenda-card { animation: rise .6s ease both; }
+.agenda-card:nth-child(2) { animation-delay: .08s; }
+.agenda-card:nth-child(3) { animation-delay: .16s; }
+.agenda-card:nth-child(4) { animation-delay: .24s; }
+@media (prefers-reduced-motion: reduce) { .hero, .agenda-card { animation: none; } }
+.hero .links p { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 0; }
+
+/* ---------- EN | DE toggle in the navbar ---------- */
+.lang-toggle { display: flex; align-items: center; margin-left: .6rem; }
+.lang-toggle .nav-link {
+  border: 1px solid var(--burgundy); color: var(--burgundy) !important;
+  padding: .2rem .7rem !important; font-size: .8rem; font-weight: 500; letter-spacing: .05em;
+}
+.lang-toggle .nav-link:first-child { border-radius: 999px 0 0 999px; }
+.lang-toggle .nav-link:last-child  { border-radius: 0 999px 999px 0; border-left: 0; }
+.lang-toggle .nav-link.current { background: var(--burgundy); color: #fff !important; }
+.lang-toggle .nav-link:hover { text-decoration: none; opacity: .85; }
+h1.title, #title-block-header h1 { font-weight: 300; }
+
+/* ---------- Teaching ---------- */
+.course { padding: 1rem 0 1.1rem; border-bottom: 1px solid var(--line); }
+.course h3 { font-size: 1.08rem; font-weight: 400; margin: .15rem 0 .3rem; line-height: 1.4; }
+.course p { margin: 0 0 .3rem; font-size: .95rem; color: #444; }
+.course-meta { color: var(--soft); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; }
+.course.featured {
+  background: var(--panel); border: 0; border-left: 3px solid var(--burgundy);
+  border-radius: 0 6px 6px 0; padding: 1.2rem 1.4rem; margin: .8rem 0 .4rem;
+}
+.course.featured h3 { font-size: 1.2rem; }
+.badge-award {
+  display: inline-block; margin: .5rem .4rem 0 0; padding: .2rem .75rem;
+  background: #fff; border: 1px solid var(--burgundy); border-radius: 999px;
+  color: var(--burgundy); font-size: .82rem; font-weight: 400;
+}
+.badge-award::before { content: "★ "; }
+/* topic chips under the intro are labels, not buttons */
+.chip { background: var(--panel); border-radius: 999px; padding: .3rem .9rem; font-size: .85rem; color: var(--burgundy); }
+
+/* ---------- Research filter ---------- */
+.filter-bar { margin: 1.5rem 0 .5rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 6px; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: .25rem 0; }
+.filter-label { width: 5.5rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--soft); font-weight: 500; }
+.filter-bar button {
+  border: 1px solid var(--burgundy); background: #fff; color: var(--burgundy);
+  border-radius: 999px; padding: .2rem .8rem; font-size: .85rem; font-weight: 300; cursor: pointer;
+}
+.filter-bar button:hover { background: var(--panel); }
+.filter-bar button.on { background: var(--burgundy); color: #fff; }
+.filter-bar .count { font-size: .72rem; opacity: .7; }
+
+/* ---------- CV timeline (mirrors the PDF CV) ---------- */
+.cv-timeline { position: relative; margin: 1rem 0 0 .4rem; padding-left: 1.6rem; border-left: 1.5px solid #d9b8b8; }
+.cv-entry { position: relative; padding: 0 0 1.6rem; }
+.cv-entry::before {
+  content: ""; position: absolute; left: calc(-1.6rem - 7px); top: .3rem;
+  width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--burgundy);
+}
+.cv-entry.current::before { background: radial-gradient(circle, var(--burgundy) 0 3px, #fff 3.5px); }
+.cv-role { display: block; color: var(--burgundy); text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; font-weight: 400; margin-bottom: .5rem; }
+.cv-grid { display: grid; gap: .4rem 2rem; }
+@media (min-width: 768px) { .cv-grid { grid-template-columns: 15rem 1fr; } }
+.cv-left p { margin: 0; line-height: 1.45; }
+.cv-date { display: block; color: var(--soft); font-size: .85rem; margin-top: .4rem; }
+.cv-right ul { margin: 0; padding-left: 1.1rem; }
+.cv-right li { margin-bottom: .25rem; font-size: .95rem; }
+/* filter: label in its own column, wrapped tags stay aligned right of it */
+.filter-row { display: grid; grid-template-columns: 5.5rem 1fr; align-items: start; gap: .6rem; margin: .35rem 0; }
+.filter-row + .filter-row { border-top: 1px solid var(--line); padding-top: .6rem; margin-top: .6rem; }
+.filter-label { width: auto; padding-top: .3rem; }
+.filter-btns { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+/* EN | DE toggle: copy in the top bar on phones, hidden on desktop */
+.navbar-container { position: relative; }
+.lang-mobile { display: flex; position: absolute; right: 3.3rem; top: 50%; transform: translateY(-50%); z-index: 5; }
+@media (max-width: 991.98px) { .navbar-brand-container { margin-left: .5rem !important; margin-right: auto !important; } }
+.lang-mobile .nav-link { padding: .15rem .55rem !important; font-size: .75rem; }
+@media (min-width: 992px) { .lang-mobile { display: none; } }
+@media (max-width: 991.98px) { .navbar-nav .lang-toggle { display: none; } }
+@media (max-width: 991.98px) {
+  .navbar-brand .navbar-title { font-size: 1rem; }
+  .navbar-toggler { padding: .25rem .4rem; }
+  .lang-mobile { right: 3rem; }
+  .lang-mobile .nav-link { padding: .1rem .45rem !important; font-size: .7rem; }
+}
+@media (max-width: 991.98px) { .navbar-brand-container { margin-left: 0 !important; } .navbar-brand { margin-left: 0; padding-left: 0; } }
+@media (max-width: 374px) { .navbar-brand .navbar-title { font-size: .92rem; } }
+
+/* link at the bottom of each homepage card */
+.card-more { display: inline-block; margin-top: .6rem; font-size: .88rem; }
+.agenda-card h3 .anchorjs-link { display: none !important; }
+
+/* homepage cards: one per row, read as a sequence */
+@media (min-width: 900px) { .agenda { grid-template-columns: 1fr; } }
+.agenda { gap: 1rem; }
+.agenda-card { padding: 1.2rem 1.5rem 1.1rem; }
+.agenda-card > p { max-width: 44rem; margin-bottom: .2rem; }
+.agenda-card p:last-child { margin-bottom: 0; }
+.agenda-card .card-more { margin-top: 0; }
+
+/* ---------- Research areas on the home page: a clean clickable list ---------- */
+.areas { margin: 1rem 0 .5rem; border-top: 1px solid var(--line); }
+.area-row {
+  display: grid; grid-template-columns: 1fr; gap: .2rem; padding: 1rem .2rem;
+  border-bottom: 1px solid var(--line); color: inherit !important; text-decoration: none !important;
+  transition: background .15s ease;
+}
+.area-row:hover { background: #fbf6f5; }
+.area-name { color: var(--burgundy); font-weight: 400; font-size: 1.05rem; }
+.area-text { color: #444; font-size: .97rem; }
+.area-arrow { display: none; color: var(--burgundy); }
+@media (min-width: 768px) {
+  .area-row { grid-template-columns: 15rem 1fr 1.5rem; gap: 1.5rem; align-items: baseline; }
+  .area-arrow { display: block; text-align: right; opacity: .4; transition: opacity .15s, transform .15s; }
+  .area-row:hover .area-arrow { opacity: 1; transform: translateX(3px); }
+}
+.areas { border-top: 0; margin-top: .2rem; }
+
+/* What I work on: each row as a white box with a thin burgundy outline, like the Policy boxes (LB 14 Dec) */
+.areas { display: grid; gap: .7rem; border-top: 0; }
+.area-row { background: #fff; border: 1px solid var(--burgundy); border-radius: 6px; padding: 1rem 1.3rem; border-bottom: 1px solid var(--burgundy); transition: background .15s, box-shadow .15s; }
+.area-row:hover { background: #fbf6f5; box-shadow: 0 2px 8px rgba(122,31,31,.08); }
+@media (min-width: 768px) {
+  /* name vertically centred, narrower name column so each sentence fits in two lines (LB 14 Dec) */
+  .area-row { grid-template-columns: 14rem 1fr .8rem; gap: .9rem; align-items: center; padding: .9rem 1.1rem; }
+  .area-name { font-size: 1rem; }
+  .area-text { font-size: .93rem; line-height: 1.55; }
+}
+
+/* Tighter publication list (LB 14 Dec) */
+.pub { padding: .5rem 0; }
+.pub > p { margin-bottom: .2rem; }
+.pub details { margin: 0; }
+.pub details summary { margin: 0; }
+
+/* Research projects: stacked, one-line summary, rest behind "More" (LB 14 Dec) */
+.services.stack { grid-template-columns: 1fr !important; gap: .8rem; }
+.services.stack .service p { margin-bottom: .3rem; }
+.service details summary { cursor: pointer; color: var(--burgundy); font-size: .85rem; }
+.service details[open] summary { margin-bottom: .4rem; }
+.services.stack .service details { margin-bottom: 0; }
+.services.stack .service details > p:last-child { margin-bottom: 0; }
+
+/* CV: intern & assistant jobs, one row per institution so each point sits next to its institution (LB 14 Dec) */
+.cv-row { display: grid; gap: .1rem 2rem; margin-bottom: .75rem; }
+.cv-org { font-size: .95rem; }
+.cv-what { position: relative; padding-left: 1rem; color: #444; font-size: .95rem; }
+.cv-what::before { content: "•"; position: absolute; left: 0; color: var(--burgundy); }
+@media (min-width: 768px) { .cv-row { grid-template-columns: 15rem 1fr; } }
+
+/* CV: intern & assistant jobs, one row per institution so each point sits next to its institution (LB 14 Dec) */
+.cv-row { display: grid; gap: .1rem 2rem; margin-bottom: .75rem; }
+.cv-what { position: relative; padding-left: 1rem; }
+.cv-what::before { content: "•"; position: absolute; left: 0; }
+@media (min-width: 768px) { .cv-row { grid-template-columns: 15rem 1fr; } }
+.cv-row > p { margin: 0; }
+.cv-what { display: block; }
+.cv-what::before { font-size: 1.1em; line-height: 1.4; }
+.cv-row { align-items: baseline; }
+/* same disc bullet, size and color as the other CV lists (LB 14 Dec) */
+.cv-what::before { content: none; }
+.cv-what { display: list-item; list-style: disc outside; margin-left: 1.1rem; padding-left: 0; color: inherit; font-size: .95rem; }
+.title-dr { color: var(--soft); }
+.title-dr { font-weight: 100; }
+
+/* No faux bold: Roboto is loaded in 100/300/400/500 only, so every heading and bold text uses 500 at most (LB 14 Dec) */
+h3, h4, h5, h6, .h3, .h4, .h5, .h6 { font-weight: 500; }
+b, strong, th, dt { font-weight: 500; }
