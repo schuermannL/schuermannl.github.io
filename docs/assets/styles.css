@@ -500,3 +500,31 @@ main li::marker, .cv-what::marker { color: #9a9a9a; }
   .sv-groups .xp-card { padding: .5rem .2rem .55rem; }
   .sv-groups .xp-card h4 { font-size: .68rem; hyphens: manual; overflow-wrap: normal; word-break: keep-all; letter-spacing: -.01em; }
 }
+
+/* 15 Dec: 50 dots, centered card names, no iOS blue on the group buttons */
+.sv-crowd { grid-template-columns: repeat(13, 10px); }
+.sv-pick { -webkit-appearance: none; appearance: none; color: #222; -webkit-tap-highlight-color: transparent; }
+.sv-groups .xp-card, .sv-pick { text-align: center; }
+.sv-pick h4, .sv-pick h4 * { color: #222; text-align: center; }
+.sv-pick .anchorjs-link, .sv-pick .anchor-section { display: none !important; }
+@media (max-width: 500px) { .sv-groups .xp-card { padding-left: .1rem; padding-right: .1rem; } .sv-groups .xp-card h4 { font-size: .64rem; letter-spacing: -.015em; } }
+/* 15 Dec: compact survey screen with static answer scales */
+.sv-card { max-width: 28rem; padding: 1rem 1.1rem .8rem; border-radius: 16px; }
+.sv-top { margin-bottom: .5rem; font-size: .72rem; }
+.sv-intro { font-size: .88rem; margin-bottom: .45rem; }
+.sv-text { font-size: .88rem; line-height: 1.5; padding: .55rem .75rem; }
+.sv-card hr { margin: .75rem 0 .6rem; }
+.sv-q { margin-bottom: .6rem; }
+.sv-q:last-child { margin-bottom: 0; }
+.sv-qt { font-size: .85rem; line-height: 1.4; color: #222; margin: 0 0 .2rem; }
+.sv-scale { display: flex; align-items: center; gap: .45rem; font-size: .7rem; line-height: 1.25; color: var(--soft); }
+.sv-scale span { flex: 0 1 auto; max-width: 42%; }
+.sv-scale span:last-child { text-align: right; }
+.sv-scale i { flex: 1 1 2rem; height: 2px; background: #d6d6d6; border-radius: 2px; position: relative; }
+.sv-scale i::before, .sv-scale i::after { content: ""; position: absolute; top: -3px; width: 2px; height: 8px; background: #bdbdbd; }
+.sv-scale i::before { left: 0; } .sv-scale i::after { right: 0; }
+.sv-foot { margin-top: .5rem; }
+/* scale: full-width line on top, end labels below it */
+.sv-scale { flex-wrap: wrap; justify-content: space-between; row-gap: .3rem; align-items: flex-start; }
+.sv-scale i { order: -1; flex: 0 0 100%; margin-top: .3rem; }
+.sv-scale span { max-width: 48%; }

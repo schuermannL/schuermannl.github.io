@@ -1,5 +1,5 @@
-// Story explainer: mock survey screen. Group cards switch between the four texts; sliders show their value.
-// While scrolling, the 24 dots fall from the crowd into four groups right above their card (through empty space only).
+// Story explainer: mock survey screen. Group cards switch between the four texts.
+// While scrolling, the 50 dots fall from the crowd into four groups right above their card (through empty space only).
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll(".sv").forEach(function (sv) {
@@ -13,11 +13,14 @@
     var A = [], B = [];
     function rel(el) { var a = el.getBoundingClientRect(), b = sv.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; }
     function measure() {
-      var g = rel(gap), seen = [0, 0, 0, 0];
+      var g = rel(gap), seen = [0, 0, 0, 0], tot = [0, 0, 0, 0];
+      grp.forEach(function (k) { tot[k]++; });
       src.forEach(function (s, i) {
         var r = rel(s); A[i] = [r.x, r.y];
-        var c = rel(cards[grp[i]]), n = seen[grp[i]]++;
-        B[i] = [c.x + c.w / 2 - 27 + (n % 4) * 15, g.y + g.h - 34 + Math.floor(n / 4) * 15];
+        var k = grp[i], c = rel(cards[k]), n = seen[k]++;
+        // full rows of 5 at the bottom, the short row centered on top
+        var rows = Math.ceil(tot[k] / 5), row = Math.floor(n / 5), inRow = Math.min(5, tot[k] - row * 5), col = n % 5;
+        B[i] = [c.x + c.w / 2 - (inRow * 13 - 3) / 2 + col * 13, g.y + g.h - 14 - (rows - 1 - row) * 13];
       });
     }
     function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
@@ -49,10 +52,6 @@
         texts.forEach(function (p) { p.hidden = p.dataset.k !== b.dataset.k; });
         if (who) who.textContent = b.dataset.name;
       });
-    });
-    sv.querySelectorAll(".sv-q").forEach(function (q) {
-      var r = q.querySelector("input"), o = q.querySelector("output");
-      r.addEventListener("input", function () { o.textContent = r.value; });
     });
   });
 })();
