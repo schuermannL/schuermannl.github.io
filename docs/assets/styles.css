@@ -533,3 +533,6 @@ main li::marker, .cv-what::marker { color: #9a9a9a; }
 .sv-crowd { margin-top: .5rem; gap: 4px; }
 .sv-pick, .sv-pick h4 { -webkit-text-fill-color: #222; }
 .sv-crowd { grid-template-columns: repeat(17, 10px); }
+/* ProtestMonitoring page figure */
+.quarto-figure:has(.pm-figure) { margin: 1.4rem 0 1.6rem; }
+.quarto-figure:has(.pm-figure) figcaption { font-size: .8rem; color: var(--soft); line-height: 1.45; margin-top: .4rem; text-align: left; }
