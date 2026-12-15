@@ -71,6 +71,8 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<!-- stop iOS Safari from turning dates like 09/2025 - 08 into phone links (LB 15 Dec) -->
+<meta name="format-detection" content="telephone=no">
 
 
 <link rel="stylesheet" href="assets/styles.css">
@@ -158,22 +160,22 @@ ul.task-list li input[type="checkbox"] {
 <section id="how-i-work" class="level2">
 <h2 class="anchored" data-anchor-id="how-i-work">How I work</h2>
 <div class="services stack">
-<section id="text-analysis-and-monitoring" class="level3 service">
+<section id="text-analysis-and-monitoring" class="level3 service ic-text">
 <h3 class="anchored" data-anchor-id="text-analysis-and-monitoring">Text analysis and monitoring</h3>
 <p>I build pipelines in R that turn large text collections (speeches, social media, press releases, news) into indicators you can track over time.</p>
 <p><span class="example">Example: sentiment of 4.3 million tweets by members of parliament in 27 EU countries. <a href="https://doi.org/10.1017/S0007123423000169">Read the paper →</a></span></p>
 </section>
-<section id="survey-experiments-and-public-opinion-research" class="level3 service">
+<section id="survey-experiments-and-public-opinion-research" class="level3 service ic-survey">
 <h3 class="anchored" data-anchor-id="survey-experiments-and-public-opinion-research">Survey experiments and public opinion research</h3>
 <p>How will citizens react to a message, a policy or a tactic? I design survey and conjoint experiments, field them with panel providers and report the results in plain language.</p>
 <p><span class="example">Example: testing how blockades and marches change support for climate protesters and climate policy. <a href="https://doi.org/10.1007/s11109-026-10136-9">Read the paper →</a></span></p>
 </section>
-<section id="impact-evaluation" class="level3 service">
+<section id="impact-evaluation" class="level3 service ic-impact">
 <h3 class="anchored" data-anchor-id="impact-evaluation">Impact evaluation</h3>
 <p>Did the program, campaign or law work? I design and run quasi-experimental analyses (difference-in-differences, entropy balancing, synthetic controls) on administrative, survey and event data.</p>
 <p><span class="example">Example: measuring how anti-racist protests shifted AfD and Green vote shares across German municipalities. <a href="https://bibliothek.wzb.eu/pdf/2025/zz25-601.pdf">Read the paper →</a></span></p>
 </section>
-<section id="talks-workshops-and-briefings" class="level3 service">
+<section id="talks-workshops-and-briefings" class="level3 service ic-talks">
 <h3 class="anchored" data-anchor-id="talks-workshops-and-briefings">Talks, workshops and briefings</h3>
 <p>I explain research to audiences of up to 200 people, in German and English: keynotes, background briefings for journalists, and hands-on R workshops.</p>
 <p><span class="example">Example: background interviews for Tagesschau (ARD), FAZ, taz and Frankfurter Rundschau. <a href="#media">Media &amp; Talks ↓</a></span></p>
@@ -183,12 +185,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="topics" class="level2">
 <h2 class="anchored" data-anchor-id="topics">Topics</h2>
 <div class="services stack">
-<section id="civil-society-mobilization-and-radicalization" class="level3 service">
+<section id="civil-society-mobilization-and-radicalization" class="level3 service ic-mobil">
 <h3 class="anchored" data-anchor-id="civil-society-mobilization-and-radicalization">Civil society mobilization and radicalization</h3>
 <p>Who mobilizes, where, and with what risk of escalation? I work with protest event data covering Germany since the 1950s.</p>
 <p><span class="example">Example: co-author of chapters in the MOTRA-Monitor 2022 and 2023/24 for German civil security research. <a href="https://www.motra.info/wp-content/uploads/2025/03/Motra_Monitor_23_24_K4_Politischer-Protest-und-Radikalisierung.pdf">Read the MOTRA-Monitor chapter →</a></span></p>
 </section>
-<section id="data-centers-and-digital-infrastructure" class="level3 service">
+<section id="data-centers-and-digital-infrastructure" class="level3 service ic-server">
 <h3 class="anchored" data-anchor-id="data-centers-and-digital-infrastructure">Data centers and digital infrastructure</h3>
 <p>Where does local opposition to data centers come from and how do permitting procedures handle it? Useful for operators, municipalities and ministries planning digital infrastructure.</p>
 <p><span class="example">Example: ongoing comparative study of data center contestation in Germany and the Netherlands. <a href="https://www.eui.eu/research-hub?id=citizens-receptivity-to-representative-claims-by-non-elected-political-actors-a-multimodal-survey-experiment">About the survey experiment →</a></span></p>
@@ -210,36 +212,36 @@ ul.task-list li input[type="checkbox"] {
 <section id="press-and-interviews" class="level3">
 <h3 class="anchored" data-anchor-id="press-and-interviews">Press and interviews</h3>
 <ul>
-<li><a href="https://www.faz.net/aktuell/politik/bundestagswahl/anti-afd-so-stark-beeinflussen-demonstrationen-die-wahlen-110302282.html">Frankfurter Allgemeine Zeitung: how strongly anti-AfD demonstrations affect elections</a></li>
-<li><a href="https://www.br.de/nachrichten/deutschland-welt/nutzen-anti-afd-proteste-am-ende-doch-der-afd,UvXGHtX">Bayerischer Rundfunk: do anti-AfD protests end up helping the AfD?</a></li>
-<li><a href="https://web.archive.org/web/2024/https://www.tagesschau.de/inland/gesellschaft/fridays-for-future-244.html">Tagesschau (ARD): Fridays for Future</a> (archived copy)</li>
-<li><a href="https://www.n-tv.de/panorama/Braucht-es-ein-Klima-Fukushima-article24615767.html">ntv: does it take a “climate Fukushima”?</a></li>
-<li><a href="https://www.greeneuropeanjournal.eu/what-happened-to-germanys-climate-movement/">Green European Journal: what happened to Germany’s climate movement?</a></li>
-<li><a href="https://www.nd-aktuell.de/artikel/1178841.klimaproteste-fridays-for-future-viele-s-in-bewegung-gebracht.html">nd.Aktuell: what Fridays for Future set in motion</a></li>
-<li><a href="https://taz.de/Klimastreik-von-Fridays-und-Verdi/!5995664/">taz: climate strike by Fridays for Future and Verdi</a></li>
-<li><a href="https://www.fr.de/politik/verdi-und-fridays-for-future-warnstreiks-in-mehr-als-70-staedten-92865052.html">Frankfurter Rundschau: Verdi and Fridays for Future strikes in more than 70 cities</a></li>
-<li><a href="https://goingreen.ran.de/fridays-for-future-greta-thunberg-fordert-radikaleren-klimaschutz">goin’ green (Seven.One): Fridays for Future and more radical climate action</a></li>
-<li><a href="https://www.uni-koeln.de/universitaet/aktuell/koelner-universitaetsmagazin/unimag-einzelansicht/die-selbstzensur-ist-erschreckend">Kölner Universitätsmagazin: interview “Die Selbstzensur ist erschreckend”</a></li>
-<li><a href="https://www.dvpw.de/blog/fuenf-jahre-fridays-for-future-erfolge-herausforderungen-und-chancen-zur-erneuerung-ein-beitrag-von-leonhard-schmidt-carina-siebler-lennart-schuermann-und-daniel-saldivia-gonzatti">DVPW blog: five years of Fridays for Future</a> (co-authored)</li>
-<li><a href="https://www.rheinpfalz.de/rheinpfalz-am-sonntag_artikel,-von-der-straße-in-die-politik-was-gen-z-von-den-68ern-lernen-kann-_arid,5950394.html">Die Rheinpfalz: from the street into politics, what Gen Z can learn from the 68ers</a></li>
-<li><a href="https://www.haz.de/lokales/hannover/hannover-hundertfache-vergewaltigung-in-ronnenberg-doch-niemand-geht-auf-die-strasse-35A26X65DFHI5KYEIIUXU3BPX4.html">Hannoversche Allgemeine Zeitung: why no one takes to the streets after the Ronnenberg case</a></li>
+<li><span class="outlet">Frankfurter Allgemeine Zeitung:</span> <a href="https://www.faz.net/aktuell/politik/bundestagswahl/anti-afd-so-stark-beeinflussen-demonstrationen-die-wahlen-110302282.html">how strongly anti-AfD demonstrations affect elections</a></li>
+<li><span class="outlet">Bayerischer Rundfunk:</span> <a href="https://www.br.de/nachrichten/deutschland-welt/nutzen-anti-afd-proteste-am-ende-doch-der-afd,UvXGHtX">do anti-AfD protests end up helping the AfD?</a></li>
+<li><span class="outlet">Tagesschau (ARD):</span> <a href="https://web.archive.org/web/2024/https://www.tagesschau.de/inland/gesellschaft/fridays-for-future-244.html">Fridays for Future</a> (archived copy)</li>
+<li><span class="outlet">ntv:</span> <a href="https://www.n-tv.de/panorama/Braucht-es-ein-Klima-Fukushima-article24615767.html">does it take a “climate Fukushima”?</a></li>
+<li><span class="outlet">Green European Journal:</span> <a href="https://www.greeneuropeanjournal.eu/what-happened-to-germanys-climate-movement/">what happened to Germany’s climate movement?</a></li>
+<li><span class="outlet">nd.Aktuell:</span> <a href="https://www.nd-aktuell.de/artikel/1178841.klimaproteste-fridays-for-future-viele-s-in-bewegung-gebracht.html">what Fridays for Future set in motion</a></li>
+<li><span class="outlet">taz:</span> <a href="https://taz.de/Klimastreik-von-Fridays-und-Verdi/!5995664/">climate strike by Fridays for Future and Verdi</a></li>
+<li><span class="outlet">Frankfurter Rundschau:</span> <a href="https://www.fr.de/politik/verdi-und-fridays-for-future-warnstreiks-in-mehr-als-70-staedten-92865052.html">Verdi and Fridays for Future strikes in more than 70 cities</a></li>
+<li><span class="outlet">goin’ green (Seven.One):</span> <a href="https://goingreen.ran.de/fridays-for-future-greta-thunberg-fordert-radikaleren-klimaschutz">Fridays for Future and more radical climate action</a></li>
+<li><span class="outlet">Kölner Universitätsmagazin:</span> <a href="https://www.uni-koeln.de/universitaet/aktuell/koelner-universitaetsmagazin/unimag-einzelansicht/die-selbstzensur-ist-erschreckend">interview “Die Selbstzensur ist erschreckend”</a></li>
+<li><span class="outlet">DVPW blog:</span> <a href="https://www.dvpw.de/blog/fuenf-jahre-fridays-for-future-erfolge-herausforderungen-und-chancen-zur-erneuerung-ein-beitrag-von-leonhard-schmidt-carina-siebler-lennart-schuermann-und-daniel-saldivia-gonzatti">five years of Fridays for Future</a> (co-authored)</li>
+<li><span class="outlet">Die Rheinpfalz:</span> <a href="https://www.rheinpfalz.de/rheinpfalz-am-sonntag_artikel,-von-der-straße-in-die-politik-was-gen-z-von-den-68ern-lernen-kann-_arid,5950394.html">from the street into politics, what Gen Z can learn from the 68ers</a></li>
+<li><span class="outlet">Hannoversche Allgemeine Zeitung:</span> <a href="https://www.haz.de/lokales/hannover/hannover-hundertfache-vergewaltigung-in-ronnenberg-doch-niemand-geht-auf-die-strasse-35A26X65DFHI5KYEIIUXU3BPX4.html">why no one takes to the streets after the Ronnenberg case</a></li>
 <li>Also DIE ZEIT</li>
 </ul>
 </section>
 <section id="talks-and-panels" class="level3">
 <h3 class="anchored" data-anchor-id="talks-and-panels">Talks and panels</h3>
 <ul>
-<li><a href="https://www.politische-bildung-brandenburg.de/veranstaltungen/protest-0">Brandenburgische Landeszentrale für politische Bildung: public event on protest</a></li>
-<li><a href="https://www.zeit-stiftung.de/veranstaltungen/detail/54-wissen-unplugged-was-macht-proteste-erfolgreich-">ZEIT-Stiftung Bucerius, Wissen unplugged: what makes protest successful?</a></li>
-<li><a href="https://uni-bielefeld.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=4262e14e-fcf0-49ea-9258-b39300bd47a4">Bielefeld University: public lecture on the political power of protest, around 200 people (video)</a></li>
+<li><span class="outlet">Brandenburgische Landeszentrale für politische Bildung:</span> <a href="https://www.politische-bildung-brandenburg.de/veranstaltungen/protest-0">public event on protest</a></li>
+<li><span class="outlet">ZEIT-Stiftung Bucerius, Wissen unplugged:</span> <a href="https://www.zeit-stiftung.de/veranstaltungen/detail/54-wissen-unplugged-was-macht-proteste-erfolgreich-">what makes protest successful?</a></li>
+<li><span class="outlet">Bielefeld University:</span> <a href="https://uni-bielefeld.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=4262e14e-fcf0-49ea-9258-b39300bd47a4">public lecture on the political power of protest, around 200 people (video)</a></li>
 <li>Events with Deutschlandfunk and ZEIT Campus</li>
 </ul>
 </section>
 <section id="podcasts" class="level3">
 <h3 class="anchored" data-anchor-id="podcasts">Podcasts</h3>
 <ul>
-<li><a href="https://www.deutschlandfunknova.de/beitrag/wissen-unplugged-protest-power-wie-aus-demos-eine-soziale-bewegung-wird">Deutschlandfunk Nova, Hörsaal: Protest-Power, how demonstrations become a social movement</a></li>
-<li><a href="https://www1.wdr.de/mediathek/audio/daily-quarks/audio-demos---was-koennen-sie-bewirken-100.html">Quarks Daily (WDR): what can demonstrations achieve?</a> (episode covering my research)</li>
+<li><span class="outlet">Deutschlandfunk Nova, Hörsaal:</span> <a href="https://www.deutschlandfunknova.de/beitrag/wissen-unplugged-protest-power-wie-aus-demos-eine-soziale-bewegung-wird">Protest-Power, how demonstrations become a social movement</a></li>
+<li><span class="outlet">Quarks Daily (WDR):</span> <a href="https://www1.wdr.de/mediathek/audio/daily-quarks/audio-demos---was-koennen-sie-bewirken-100.html">what can demonstrations achieve?</a> (episode covering my research)</li>
 <li><a href="https://open.spotify.com/episode/76bQwarGZHM4TnsKh4CHp9">Was ist da los? Über Politik und Gesellschaft (Landeszentrale für politische Bildung Brandenburg)</a></li>
 <li><a href="https://open.spotify.com/episode/35xnurjY3kN2H9GLwjmi5X">Wissen Weekly (Spotify Original)</a></li>
 </ul>
