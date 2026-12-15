@@ -42,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8e215615fb23ab319827e9c7ead08cac.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1377d38b4f05308a8aff97a3cf1be062.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,6 +75,7 @@ ul.task-list li input[type="checkbox"] {
 <meta name="format-detection" content="telephone=no">
 
 
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 
@@ -100,6 +101,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="./research.html"> 
 <span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./stories/index.html"> 
+<span class="menu-text">Stories</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./policy.html" aria-current="page"> 
@@ -299,6 +304,16 @@ ul.task-list li input[type="checkbox"] {
   });
 
   if (isDE) {
+    /* footer links (Impressum, Privacy) point to the German pages */
+    var fixFooter = function () { document.querySelectorAll('.nav-footer a').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (a.host !== location.host) return;
+      var tr = decodeURI(new URL(h, location.href).pathname).slice(decodeURI(root.pathname).length);
+      if (tr.indexOf('de/') !== 0) a.setAttribute('href', new URL('de/' + tr, root));
+      if (a.textContent.trim() === 'Privacy') a.textContent = 'Datenschutz';
+    }); };
+    /* the footer comes after this script in the page, so wait for it */
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixFooter); else fixFooter();
     var brand = document.querySelector('.navbar-brand');
     if (brand) brand.setAttribute('href', new URL('de/index.html', root));
   }
@@ -748,7 +763,7 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 Lennart Schürmann</p>
+<p>© 2026 Lennart Schürmann · <a href="./impressum.html">Impressum</a> · <a href="./privacy.html">Privacy</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
