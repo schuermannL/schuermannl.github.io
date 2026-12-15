@@ -528,3 +528,8 @@ main li::marker, .cv-what::marker { color: #9a9a9a; }
 .sv-scale { flex-wrap: wrap; justify-content: space-between; row-gap: .3rem; align-items: flex-start; }
 .sv-scale i { order: -1; flex: 0 0 100%; margin-top: .3rem; }
 .sv-scale span { max-width: 48%; }
+/* tighter space above the cards (dots need 3 rows = ~40px) */
+.sv-gap { height: 46px; }
+.sv-crowd { margin-top: .5rem; gap: 4px; }
+.sv-pick, .sv-pick h4 { -webkit-text-fill-color: #222; }
+.sv-crowd { grid-template-columns: repeat(17, 10px); }
