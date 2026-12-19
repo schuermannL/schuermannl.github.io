@@ -782,3 +782,27 @@ h1.title, .hero h1 { font-family: 'Roboto Flex', 'Roboto', sans-serif !important
 @media (min-width: 768px) { .nav-footer { height: var(--nav-h, 63px) !important; } .nav-footer > div { padding: 0 !important; margin: 0 !important; } .nav-footer p, .nav-footer .footer-items { margin: 0 !important; } }
 @media (max-width: 767.98px) { .nav-footer { padding: .7rem 0 .8rem !important; } .nav-footer p { margin: 0 !important; } .nav-footer-right { margin-top: .3rem !important; } .nav-footer-center { display: none; } }
 @media (min-width: 992px) { .nav-footer { padding-left: 30px !important; padding-right: 30px !important; } } /* footer text edges = navbar brand/toggle edges */
+
+/* ===== 19 Dec evening (LB) ===== */
+/* journal name on its own line (Research > Journal articles) */
+.pub .meta .venue { display: block; }
+/* Research > Projects: outlined boxes again (Policy page items stay open) */
+#projects .services, #projects .services.stack { grid-template-columns: 1fr !important; gap: .9rem !important; }
+#projects .service { border: 1px solid var(--rule, #d9dee5) !important; border-radius: 8px !important; padding: 1.1rem 1.3rem 1.2rem !important; }
+/* unlinked titles (working papers) = same weight + colour as linked publication titles */
+.pub .title { font-weight: 300 !important; color: var(--ink, #1a1a1a); }
+.course .watch-link { margin-top: .2rem; } .watch-link .play { font-size: .75em; }
+/* CV timeline red again: line + rings burgundy (LB 19 Dec evening) */
+.cv-timeline { border-left-color: var(--burgundy, #7A1F1F) !important; }
+.cv-entry::before { border-color: var(--burgundy, #7A1F1F) !important; }
+/* phone header: name left, right next to the burger (LB 19 Dec evening) */
+@media (max-width: 991.98px) {
+  #quarto-header .navbar-container { justify-content: flex-start !important; }
+  #quarto-header .navbar-toggler { order: 1; margin-right: .35rem !important; }
+  #quarto-header .navbar-brand-container { order: 2; margin-left: 0 !important; margin-right: auto !important; flex: 0 1 auto; }
+  #quarto-header .navbar-brand { margin-left: 0 !important; padding-left: 0 !important; }
+}
+@media (max-width: 991.98px) {
+  .lang-mobile { top: 22.5px !important; } /* stays in the top row when the menu is open */
+  #quarto-header .navbar-toggler:focus:not(:focus-visible) { box-shadow: none !important; outline: 0 !important; }
+}
