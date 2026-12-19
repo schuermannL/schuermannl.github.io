@@ -1,0 +1,57 @@
+/* "More pepper" (18 Dec preview): ice-blue bands, white cards, burgundy stays the only accent.
+   #F0F5FA = band ground, #95B5DF = hairlines only. Remove this file from _quarto.yml to undo. */
+:root { --ice: #F0F5FA; --hair: #95B5DF; }
+
+/* full-width band helper: background reaches the window edges while the text keeps its column */
+.hero, section#what-i-work-on, section#woran-ich-arbeite, #title-block-header:has(h1.title) {
+  background: var(--ice);
+  box-shadow: 0 0 0 100vmax var(--ice);
+  clip-path: inset(0 -100vmax);
+}
+
+/* hero: ice ground, faint blue grid, portrait with a white ring */
+.hero { margin-top: -1rem; padding: 3rem 0 3.2rem; }
+.hero::before {
+  background-image:
+    linear-gradient(rgba(149,181,223,.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(149,181,223,.28) 1px, transparent 1px);
+}
+.hero img { border: 5px solid #fff; box-shadow: 0 0 0 1px var(--hair), 0 12px 28px -14px rgba(31,58,95,.35); }
+.hero .nav-buttons a { background: #fff; }
+.hero .nav-buttons a:hover { background: var(--burgundy); color: #fff; }
+
+/* the topic section continues the ice ground; cards are white */
+section#what-i-work-on, section#woran-ich-arbeite { margin-top: 0; padding: .4rem 0 3rem; }
+.areas { gap: .8rem; }
+.area-row {
+  background: #fff; border: 1px solid rgba(149,181,223,.55); border-left: 3px solid var(--burgundy);
+  border-radius: 8px; box-shadow: 0 1px 2px rgba(31,58,95,.05);
+  transition: transform .15s, box-shadow .15s;
+}
+.area-row:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 10px 22px -14px rgba(31,58,95,.35); }
+
+/* section headings get a short burgundy overline */
+main h2:not(.anchored-skip)::before {
+  content: ""; display: block; width: 2.2rem; height: 3px; background: var(--burgundy);
+  border-radius: 2px; margin-bottom: .7rem;
+}
+main h2 { border-bottom: 0 !important; padding-bottom: 0; }
+
+/* sub-page title band */
+#title-block-header:not(:has(h1.title)) { display: none; }
+#title-block-header:has(h1.title) { margin-top: -1rem; padding: 2.2rem 0 1.8rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(149,181,223,.45); }
+#title-block-header .description, #title-block-header .subtitle { color: #4d4d4d; }
+
+/* footer band */
+.nav-footer { background: var(--ice) !important; border-top: 1px solid rgba(149,181,223,.45); }
+
+/* story list: cards with a picture */
+.story-item { display: grid; grid-template-columns: 1fr; gap: 1rem; background: #fff; border: 1px solid rgba(149,181,223,.55);
+  border-radius: 10px; overflow: hidden; padding: 0 0 1.2rem; box-shadow: 0 1px 2px rgba(31,58,95,.05); }
+.story-item img.story-thumb { width: 100%; aspect-ratio: 16/8; object-fit: cover; object-position: top; background: var(--ice); border-bottom: 1px solid rgba(149,181,223,.45); }
+.story-item h3, .story-item p { padding: 0 1.3rem; margin: 0; }
+.story-item h3 { margin-top: .2rem; }
+@media (min-width: 768px) { .story-item { grid-template-columns: 18rem 1fr; padding: 0; align-items: center; }
+  .story-item img.story-thumb { height: 100%; aspect-ratio: auto; min-height: 11rem; border-bottom: 0; border-right: 1px solid rgba(149,181,223,.45); grid-row: span 2; }
+  .story-item h3 { padding-top: 1.2rem; } .story-item p { padding-bottom: 1.2rem; } }
+@media (min-width: 992px) { .hero, #title-block-header:has(h1.title) { margin-top: calc(-1rem - 14px); } }

@@ -536,3 +536,71 @@ main li::marker, .cv-what::marker { color: #9a9a9a; }
 /* ProtestMonitoring page figure */
 .quarto-figure:has(.pm-figure) { margin: 1.4rem 0 1.6rem; }
 .quarto-figure:has(.pm-figure) figcaption { font-size: .8rem; color: var(--soft); line-height: 1.45; margin-top: .4rem; text-align: left; }
+/* ---------- Story: Fridays for Future map (assets/scrolly-fff.js) ---------- */
+.fff .scrolly-legend { display: flex; flex-direction: column; gap: .3rem; font-size: .78rem; color: #4d4d4d; margin-bottom: .4rem; }
+.fff-leg-keys { display: flex; gap: .7rem; flex-wrap: wrap; }
+.fff-key { display: inline-flex; align-items: center; gap: .3rem; }
+.fff-key i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.06); }
+#fff-chart svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+#fff-chart path { transition: opacity .3s; }
+#fff-chart path:hover { stroke: #222; stroke-width: 1.2; }
+.fff-bars-title { font-size: 14px; fill: #222; }
+.fff-bars-leg text, .fff-bar-val { font-size: 12px; fill: #4d4d4d; }
+.fff-bar-label { font-size: 13px; fill: #222; } .fff-bar-where { fill: #7a7a7a; }
+
+/* ---------- Story: Fridays for Future intro animation (assets/scrolly-fff-intro.js) ---------- */
+#fff-intro-chart svg { display: block; width: 100%; max-width: 620px; max-height: 62vh; margin: 0 auto; overflow: visible; }
+#fff-intro-chart text { font-family: inherit; text-anchor: middle; }
+.fi-title { font-size: 17px; fill: #222; font-weight: 400; }
+.fi-cap { font-size: 15px; fill: #4d4d4d; }
+.fi-mp path, .fi-mp circle { fill: #4d4d4d; }
+.fi-online, .fi-parl, .fi-ask { transition: opacity .5s; opacity: .2; }
+.fi-ask { opacity: 0; }
+.fi-device { fill: #fff; stroke: #4d4d4d; stroke-width: 2; }
+.fi-notch { fill: #4d4d4d; }
+.fi-card { fill: #F0F5FA; stroke: #95B5DF; stroke-width: .8; }
+.fi-avatar { fill: #8f8f8f; }
+.fi-line { fill: #8f8f8f; } .fi-light { fill: #c9c9c9; }
+.fi-seat { fill: #c9c9c9; transition: fill .4s; }
+.fi-lectern { fill: #8f8f8f; }
+.fi-floor { stroke: #c9c9c9; stroke-width: 1.5; }
+.fi-msg { fill: #7A1F1F; opacity: 0; }
+.fi-person path, .fi-person circle { fill: #7A1F1F; }
+.fi-stick { stroke: #7A1F1F; stroke-width: 1.5; }
+.fi-sign { fill: #fff; stroke: #7A1F1F; stroke-width: 1.5; }
+.fi-arrow, .fi-arrow-head { fill: none; stroke: #7A1F1F; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fi-arrow { stroke-dasharray: 5 5; }
+.fi-q { font-size: 30px; fill: #7A1F1F; font-weight: 400; }
+.fi-cap-ask { fill: #7A1F1F; }
+/* online */
+svg[data-state="online"] .fi-online, svg[data-state="both"] .fi-online { opacity: 1; }
+svg[data-state="online"] .fi-post, svg[data-state="both"] .fi-post { animation: fiPost 4s ease-out infinite; }
+.fi-post-1 { animation-delay: .5s !important; } .fi-post-2 { animation-delay: 1s !important; } .fi-post-3 { animation-delay: 1.5s !important; }
+svg[data-state="online"] .fi-msg-l, svg[data-state="both"] .fi-msg-l { animation: fiLeft 1.8s ease-in infinite; animation-delay: var(--d); }
+/* parliament */
+svg[data-state="parl"] .fi-parl, svg[data-state="both"] .fi-parl { opacity: 1; }
+svg[data-state="parl"] .fi-seat, svg[data-state="both"] .fi-seat { animation: fiSeat 3.2s ease-in-out infinite; animation-delay: var(--d); }
+svg[data-state="parl"] .fi-msg-r, svg[data-state="both"] .fi-msg-r { animation: fiRight 1.8s ease-in infinite; animation-delay: var(--d); }
+svg[data-state="parl"] .fi-online { opacity: .2; }
+/* protest asks */
+svg[data-state="ask"] .fi-online, svg[data-state="ask"] .fi-parl { opacity: .3; }
+svg[data-state="ask"] .fi-ask { opacity: 1; }
+svg[data-state="ask"] .fi-citizen { animation: fiUp .6s ease-out both; animation-delay: var(--d); }
+svg[data-state="ask"] .fi-arrow { animation: fiDash 1s linear infinite; }
+@keyframes fiLeft { 0% { opacity: 0; transform: translate(0,0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-82px,0); } }
+@keyframes fiRight { 0% { opacity: 0; transform: translate(0,0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(56px,0); } }
+@keyframes fiPost { 0% { opacity: 0; transform: translateY(6px); } 12% { opacity: 1; transform: none; } 100% { opacity: 1; } }
+@keyframes fiSeat { 0%, 100% { fill: #c9c9c9; } 30%, 55% { fill: #7A1F1F; } }
+@keyframes fiUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fiDash { to { stroke-dashoffset: -10; } }
+@keyframes fiPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { #fff-intro-chart * { animation: none !important; } svg[data-state] .fi-msg { opacity: 0; } svg[data-state="parl"] .fi-seat, svg[data-state="both"] .fi-seat { fill: #7A1F1F; } }
+@media (max-width: 575px) { #fff-intro-chart svg { max-height: 46vh; } .fi-title { font-size: 19px; } .fi-cap { font-size: 18px; } }
+.fff-grid line { stroke: #ececec; stroke-width: 1; }
+.fff-zero { stroke: #8f8f8f; stroke-width: 1.2; stroke-dasharray: 4 3; }
+.fff-zero-lab, .fff-axis text { font-size: 12px; fill: #7a7a7a; }
+.fff-axis .fff-axis-title { font-size: 12px; fill: #4d4d4d; }
+.fff-coef-ch { font-size: 12.5px; }
+
+/* Note on AI help at the end of each story */
+.ai-note { display: block; margin-top: 3rem; }
