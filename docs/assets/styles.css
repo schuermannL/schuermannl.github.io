@@ -2,7 +2,7 @@
 html, body { overflow-x: clip; }
 :root {
   --burgundy: #7A1F1F;
-  --panel: #F3E9E8;
+  --panel: #F4F4F4; /* pink #F3E9E8 -> ice -> neutral grey (LB 19 Dec: blue only in navbar + footer) */
   --soft: #7A7A7A;
   --line: #e7dcdb;
 }
@@ -171,7 +171,7 @@ h1.title, #title-block-header h1 { font-weight: 300; }
 .filter-bar .count { font-size: .72rem; opacity: .7; }
 
 /* ---------- CV timeline (mirrors the PDF CV) ---------- */
-.cv-timeline { position: relative; margin: 1rem 0 0 .4rem; padding-left: 1.6rem; border-left: 1.5px solid #d9b8b8; }
+.cv-timeline { position: relative; margin: 1rem 0 0 .4rem; padding-left: 1.6rem; border-left: 1.5px solid #d9dee5; }
 .cv-entry { position: relative; padding: 0 0 1.6rem; }
 .cv-entry::before {
   content: ""; position: absolute; left: calc(-1.6rem - 7px); top: .3rem;
@@ -442,7 +442,7 @@ main li::marker, .cv-what::marker { color: #9a9a9a; }
 .sv-top { display: flex; justify-content: space-between; font-size: .78rem; color: var(--soft); margin-bottom: .9rem; }
 .sv-intro { font-size: .98rem; color: #222; margin: 0 0 .6rem; }
 .sv-vignette { min-height: 4.6rem; }
-.sv-text { margin: 0; padding: .7rem .9rem; border-left: 3px solid var(--burgundy); background: #faf6f6; font-size: .98rem; color: #222; border-radius: 0 6px 6px 0; }
+.sv-text { margin: 0; padding: .7rem .9rem; border-left: 3px solid var(--burgundy); background: #F4F4F4; font-size: .98rem; color: #222; border-radius: 0 6px 6px 0; }
 .sv-text[data-k="control"] { border-left-color: #bdbdbd; background: #f6f6f6; color: var(--soft); font-style: italic; }
 .sv-text[data-k="demo"] { border-left-color: #8f8f8f; background: #f6f6f6; }
 .sv-text[data-k="art"] { border-left-color: #C4777A; }
@@ -604,3 +604,181 @@ svg[data-state="ask"] .fi-arrow { animation: fiDash 1s linear infinite; }
 
 /* Note on AI help at the end of each story */
 .ai-note { display: block; margin-top: 3rem; }
+
+/* ---------- Research: sidebar filters left, publication list right (19 Dec) ---------- */
+.rs-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; width: min(1100px, 94vw); margin-left: calc(50% - min(550px, 47vw)); margin-top: 1.5rem; }
+.rs-main, .filter-side { min-width: 0; }
+.filter-bar.filter-side { position: sticky; top: 5rem; align-self: start; margin: 0; padding: 0; border: 0; }
+.filter-side .filter-group { margin-bottom: 1.8rem; }
+.filter-side .fg-title { font-size: 1rem; color: #222; margin: 0 0 .6rem; }
+.filter-side .filter-btns { display: flex; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: .4rem; }
+.rs-main > section:first-of-type h2, .rs-main > section:first-child { margin-top: 0; }
+.rs-main h2:first-child { margin-top: 0; }
+@media (max-width: 860px) {
+  .rs-layout { grid-template-columns: minmax(0, 1fr); gap: .5rem; width: auto; margin-left: 0; }
+  .filter-bar.filter-side { position: static; }
+  .filter-side .filter-group { margin-bottom: .9rem; }
+  .filter-side .filter-btns { flex-direction: row; overflow-x: auto; padding-bottom: .3rem; }
+}
+.rs-empty { color: var(--soft); font-style: italic; margin-top: 0; }
+
+/* Research page (19 Dec): title band, rule and intro share the list column's left edge; more air between sections */
+@media (min-width: 861px) {
+  /* wide pages (Research, Stories): title band, rule and intro start at the same left edge as the wide content */
+  main.content:has(.rs-layout) > #title-block-header,
+  main.content:has(.story-list) > #title-block-header { margin-left: calc(50% - min(550px, 47vw)); width: min(1100px, 94vw); }
+  .rs-intro, main.content:has(.story-list) > p { margin-left: calc(50% - min(550px, 47vw)); max-width: 760px; }
+}
+.rs-main > section.level2 { margin-bottom: 4.5rem; }
+
+/* Stories overview (19 Dec): tiles, 3 per row (image, title, sentence, topic pills, date) */
+.story-list { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; width: min(1100px, 94vw); margin-left: calc(50% - min(550px, 47vw)); margin-top: 2rem; }
+.story-item { display: flex !important; flex-direction: column; padding: 0 !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 14px !important; overflow: hidden; background: #fff; box-shadow: none !important; transition: transform .15s, box-shadow .15s; }
+.story-item:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -16px rgba(0,0,0,.35) !important; }
+.story-item img.story-thumb { width: 100% !important; height: auto !important; aspect-ratio: 16/10 !important; object-fit: cover; object-position: center; border: 0 !important; border-bottom: 1px solid rgba(0,0,0,.1) !important; min-height: 0 !important; grid-row: auto !important; }
+.story-item section { padding: 1.1rem 1.2rem 1.2rem; display: flex; flex-direction: column; flex: 1; }
+.story-item h3 { padding: 0 !important; margin: 0 0 .5rem !important; font-size: 1.3rem; line-height: 1.3; }
+.story-item h3 a { color: #1a1a1a; }
+.story-item p { padding: 0 !important; font-size: .92rem; color: #444; }
+.story-item p:has(> .story-meta) { margin: auto 0 0; padding-top: 1rem !important; }
+.story-meta { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .8rem; }
+.story-meta .pill { border: 1px solid var(--burgundy, #7A1F1F); color: var(--burgundy, #7A1F1F); border-radius: 99px; padding: .1rem .6rem; white-space: nowrap; }
+.story-meta .date { color: #777; margin-left: .3rem; }
+@media (max-width: 860px) { .story-list { grid-template-columns: minmax(0, 1fr); width: auto; margin-left: 0; } }
+
+/* 19 Dec (LB): every page has the same narrow width; Research + Stories no longer break out */
+.rs-layout { width: auto; margin-left: 0; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 2.2rem; }
+@media (min-width: 861px) {
+  main.content:has(.rs-layout) > #title-block-header,
+  main.content:has(.story-list) > #title-block-header { margin-left: 0; width: auto; }
+  .rs-intro, main.content:has(.story-list) > p { margin-left: 0; max-width: none; }
+}
+.story-list { grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; margin-left: 0; }
+/* story tiles: picture inset with its own thin outline (AI Now style) */
+.story-item img.story-thumb { width: calc(100% - 1.8rem) !important; margin: .9rem .9rem 0; border: 1px solid rgba(0,0,0,.14) !important; border-radius: 8px; }
+@media (max-width: 860px) { .rs-layout { grid-template-columns: minmax(0, 1fr); gap: .5rem; } .story-list { grid-template-columns: minmax(0, 1fr); } }
+.story-item h3 .anchorjs-link { display: none !important; }
+@media (min-width: 861px) { .rs-layout { grid-template-columns: max-content minmax(0, 1fr); gap: 2rem; } }
+/* 19 Dec (LB): filter sidebar scrolls with the page (not sticky) */
+.filter-bar.filter-side { position: static; }
+/* 19 Dec (LB): the whole story tile is the link (title link stretched over the tile) */
+.story-item { position: relative; cursor: pointer; }
+.story-item section { position: static; }
+.story-item h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.story-item:hover h3 a { color: var(--burgundy, #7A1F1F); }
+/* 19 Dec (LB): quieter sidebar, smaller pills and group titles */
+.filter-side .filter-btns { gap: .3rem; }
+.filter-side .filter-btns button { font-size: .8rem; padding: .16rem .65rem; }
+.filter-side .fg-title { font-size: .9rem; margin-bottom: .45rem; }
+.filter-side .filter-group { margin-bottom: 1.5rem; }
+/* 19 Dec: Home goes straight from the hero band to About */
+section#about { padding-top: 2.6rem; }
+
+/* ===== 19 Dec (LB): stronger type hierarchy, Roboto only ===== */
+/* page titles: much larger, tighter */
+#title-block-header:has(h1.title) { padding: 3rem 0 2.6rem !important; }
+h1.title { font-size: clamp(2.6rem, 6vw, 4.2rem) !important; font-weight: 400 !important; letter-spacing: -.035em; line-height: 1.05; }
+#title-block-header .description { font-size: 1.3rem !important; color: #555 !important; margin-top: .7rem; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 3.5rem) !important; font-weight: 400 !important; letter-spacing: -.035em; }
+/* section headings become small burgundy labels with a thin rule (not on scrollytelling stories) */
+main.content:not(:has(.scrolly)) h2 { font-size: .8rem !important; text-transform: uppercase; letter-spacing: .14em; color: var(--burgundy, #7A1F1F) !important; font-weight: 500 !important;
+  margin-top: 3.2rem !important; padding-top: .9rem !important; border-top: 1px solid rgba(0,0,0,.18) !important; margin-bottom: 1.4rem !important; }
+main.content:not(:has(.scrolly)) h2::before { display: none !important; }
+section#about { padding-top: 1.2rem; }
+/* lead paragraphs: one clear step above body text */
+.about > p:first-child, .rs-intro p, main.content:has(.story-list) > p { font-size: 1.38rem !important; line-height: 1.5 !important; color: #1a1a1a !important; }
+@media (max-width: 600px) { .about > p:first-child, .rs-intro p, main.content:has(.story-list) > p { font-size: 1.2rem !important; } }
+/* items: titles one step up */
+.pub .title { font-size: 1.12rem; }
+.story-item h3 { font-size: 1.5rem !important; letter-spacing: -.015em; }
+/* sidebar group titles in the same label style, grey */
+.filter-side .fg-title { font-size: .72rem !important; text-transform: uppercase; letter-spacing: .14em; color: #777 !important; }
+#title-block-header .description { line-height: 1.4 !important; }
+@media (max-width: 600px) { #title-block-header .description { font-size: 1.1rem !important; } }
+main.content:has(.scrolly) h1.title { font-size: clamp(2.2rem, 5vw, 3.2rem) !important; }
+section#about { padding-top: 0; }
+h1.title { font-weight: 300 !important; letter-spacing: -.03em; }
+.hero h1 { font-weight: 300 !important; }
+
+/* ===== 19 Dec (LB, audit point 2): burgundy only for links, labels, active states and data ===== */
+:root { --ink: #1a1a1a; --rule: #d9dee5; --meta: #6b6b6b; }
+/* item titles in ink, burgundy on hover */
+.pub .title a, .pub .title a:visited { color: var(--ink); }
+.pub .title a:hover { color: var(--burgundy); }
+/* Policy boxes: neutral border, ink headline, grey icon */
+.service { border-color: var(--rule) !important; }
+.service h3 { color: var(--ink) !important; }
+.service h3::before { background: var(--meta) !important; }
+/* tags and badges are information, not actions: grey */
+.badge-award { border-color: var(--rule); color: #444; }
+.badge-award::before { color: var(--burgundy); }
+.chip { color: #555; }
+.story-meta .pill { border-color: var(--rule) !important; color: #555 !important; }
+/* CV: roles in ink, timeline in grey, only the current dot stays burgundy */
+.cv-role { color: var(--ink); font-weight: 500; }
+.cv-timeline { border-left-color: var(--rule); }
+.cv-entry::before { border-color: #9aa3ad; }
+.cv-entry.current::before { border-color: var(--burgundy); }
+.cv-what::before { color: #9aa3ad; }
+/* language toggle: quiet outline, active language in ink */
+.lang-toggle .nav-link { border-color: var(--rule) !important; color: #555 !important; }
+.lang-toggle .nav-link.current { background: var(--ink) !important; color: #fff !important; }
+/* 19 Dec (LB, audit point 4): portrait as a larger 4:5 rectangle, soft corners, no ring or shadow (grid + pills stay) */
+.hero img { width: 150px !important; height: 188px !important; border-radius: 8px !important; border: 0 !important; box-shadow: none !important; object-fit: cover; object-position: 50% 30%; }
+@media (min-width: 768px) {
+  .hero { grid-template-columns: 180px 1fr !important; gap: 2.5rem !important; align-items: start; }
+  .hero img { width: 180px !important; height: 225px !important; margin-top: .9rem; }
+}
+/* 19 Dec (LB, audit point 5): page titles and name in Roboto Flex, light, slightly wide, display optical size */
+h1.title, .hero h1 { font-family: 'Roboto Flex', 'Roboto', sans-serif !important; font-weight: 300 !important; font-stretch: 112%; font-optical-sizing: auto; letter-spacing: -.025em; }
+.title-dr { font-weight: 150 !important; }
+/* 19 Dec (LB): hero grid sized to the name like school writing paper (values set by the script in lang.html) */
+.hero::before { background-size: var(--gs, 40px) var(--gs, 40px) !important; background-position: var(--gx, 0) var(--gy, 0) !important;
+  -webkit-mask-image: radial-gradient(70% 90% at 60% 18%, #000 0%, transparent 72%) !important; mask-image: radial-gradient(70% 90% at 60% 18%, #000 0%, transparent 72%) !important; }
+.hero::before { background-image: linear-gradient(rgba(149,181,223,.45) 1px, transparent 1px), linear-gradient(90deg, rgba(149,181,223,.45) 1px, transparent 1px) !important; }
+@media (max-width: 767px) { .hero::before { -webkit-mask-image: radial-gradient(90% 45% at 45% 48%, #000 0%, transparent 75%) !important; mask-image: radial-gradient(90% 45% at 45% 48%, #000 0%, transparent 75%) !important; } }
+.hero h1 { margin-bottom: .7rem !important; }
+
+/* ===== 19 Dec (LB): audit B1, Policy & Consulting rebuilt: no boxes, two-column grid with thin grey rules ===== */
+.services, .services.stack { grid-template-columns: 1fr !important; gap: 0 2.6rem !important; margin: .6rem 0 0; }
+@media (min-width: 700px) { .services, .services.stack { grid-template-columns: 1fr 1fr !important; } }
+.service { background: none !important; border: 0 !important; border-top: 1px solid var(--rule, #d9dee5) !important; border-radius: 0 !important; padding: 1.1rem 0 1.5rem !important; }
+.service h3 { font-size: 1.08rem !important; line-height: 1.3; align-items: flex-start !important; }
+.service h3::before { flex-basis: 1.15rem !important; width: 1.15rem !important; height: 1.15rem !important; margin-top: .1rem; }
+/* media lists: outlet | topic | year */
+#media h3 { font-size: .72rem !important; text-transform: uppercase; letter-spacing: .14em; color: #777 !important; font-weight: 500 !important; margin: 2.4rem 0 .5rem !important; }
+#media h3 .anchorjs-link { display: none !important; }
+.media-list ul { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--rule, #d9dee5); }
+.media-list li { display: grid; grid-template-columns: 13.5rem minmax(0,1fr) 3rem; gap: 1.2rem; padding: .55rem 0; margin: 0 !important; border-top: 1px solid var(--rule, #d9dee5); font-size: .93rem; line-height: 1.45; }
+.media-list li::marker { content: none; }
+.media-list .outlet { color: var(--ink, #1a1a1a); font-weight: 400; }
+.media-list .topic { color: #4d4d4d; }
+.media-list .year { color: var(--meta, #6b6b6b); text-align: right; font-variant-numeric: tabular-nums; }
+.media-list .year .todo { font-size: .75rem; }
+@media (max-width: 640px) {
+  .media-list li { grid-template-columns: minmax(0,1fr) auto; gap: .1rem 1rem; }
+  .media-list .outlet { grid-column: 1; font-size: .85rem; }
+  .media-list .year { grid-column: 2; grid-row: 1; font-size: .85rem; }
+  .media-list .topic { grid-column: 1 / -1; }
+}
+
+/* ===== 19 Dec (LB): no search icon; quieter EN|DE toggle (no solid fill) ===== */
+#quarto-search, .quarto-navbar-tools #quarto-search { display: none !important; }
+.lang-toggle .nav-link, .lang-mobile .nav-link { border-color: var(--rule, #d9dee5) !important; color: #9a9a9a !important; background: transparent !important; font-weight: 400 !important; }
+.lang-toggle .nav-link.current, .lang-mobile .nav-link.current { background: #fff !important; color: var(--ink, #1a1a1a) !important; font-weight: 500 !important; }
+.lang-toggle .nav-link:not(.current):hover, .lang-mobile .nav-link:not(.current):hover { color: var(--burgundy, #7A1F1F) !important; opacity: 1; }
+@media (max-width: 991.98px) { .lang-mobile { right: .75rem !important; } }
+
+/* ===== 19 Dec (LB): useful footer: name + contact links left, Impressum/Privacy right ===== */
+.nav-footer { font-size: .85rem; color: var(--meta, #6b6b6b); padding-top: 1.4rem !important; padding-bottom: 1.4rem !important; }
+.nav-footer a { color: #4d4d4d !important; text-decoration: none; }
+.nav-footer a:hover { color: var(--burgundy, #7A1F1F) !important; }
+.nav-footer .ft-name { display: block; color: var(--ink, #1a1a1a); font-weight: 400; font-size: .95rem; margin-bottom: .2rem; }
+.nav-footer-left { text-align: left !important; }
+.nav-footer-center:empty { display: none; }
+@media (max-width: 767.98px) { .nav-footer-left, .nav-footer-right { text-align: center !important; } .nav-footer-right { margin-top: .5rem; } }
+/* footer = navbar height (LB 19 Dec); one line each side on desktop, compact stack on phone */
+.nav-footer { min-height: 0 !important; height: auto; padding-top: 0 !important; padding-bottom: 0 !important; align-items: center !important; }
+@media (min-width: 768px) { .nav-footer { height: var(--nav-h, 63px) !important; } .nav-footer > div { padding: 0 !important; margin: 0 !important; } .nav-footer p, .nav-footer .footer-items { margin: 0 !important; } }
+@media (max-width: 767.98px) { .nav-footer { padding: .7rem 0 .8rem !important; } .nav-footer p { margin: 0 !important; } .nav-footer-right { margin-top: .3rem !important; } .nav-footer-center { display: none; } }
+@media (min-width: 992px) { .nav-footer { padding-left: 30px !important; padding-right: 30px !important; } } /* footer text edges = navbar brand/toggle edges */

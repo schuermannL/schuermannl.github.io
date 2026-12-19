@@ -26,12 +26,8 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../../../">
 <link href="../../../assets/img/favicon.png" rel="icon" type="image/png">
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -42,20 +38,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-1377d38b4f05308a8aff97a3cf1be062.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-d664f7ff30d802d044c798bc126da837.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "Keine Treffer",
     "search-matching-documents-text": "Treffer",
@@ -93,7 +77,6 @@ ul.task-list li input[type="checkbox"] {
     <span class="navbar-title">Lennart Schürmann</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Suchen"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navigation umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
@@ -230,7 +213,10 @@ ul.task-list li input[type="checkbox"] {
    On German pages this script also translates the menu and points it to the German pages. */
 (function () {
   var meta = document.querySelector('meta[name="quarto:offset"]');
-  var root = new URL(meta ? meta.content : './', location.href);
+  /* site root: Quarto's offset meta exists only with search on (search off since 19 Dec), so fall back to the brand link (= site index) */
+  var brandA = document.querySelector('.navbar-brand');
+  var root = meta ? new URL(meta.content, location.href)
+           : (brandA && brandA.getAttribute('href') ? new URL('./', new URL(brandA.getAttribute('href'), location.href)) : new URL('./', location.href));
   var rel = decodeURI(location.pathname).slice(decodeURI(root.pathname).length);
   if (rel === '' || rel.slice(-1) === '/') rel += 'index.html';
   var isDE = rel.indexOf('de/') === 0;
@@ -256,7 +242,9 @@ ul.task-list li input[type="checkbox"] {
       mob.className = 'lang-toggle lang-mobile';
       mob.innerHTML = li.innerHTML;
       var search = document.querySelector('.navbar #quarto-search');
+      var bar = document.querySelector('.navbar .navbar-container') || document.querySelector('.navbar');
       if (search && search.parentElement) search.parentElement.insertBefore(mob, search);
+      else if (bar) bar.appendChild(mob);  /* no search icon since 19 Dec */
       return;
     }
     if (!isDE) return;
@@ -284,38 +272,91 @@ ul.task-list li input[type="checkbox"] {
 })();
 </script>
 <script>
-/* Research page filter: buttons in .filter-bar show only items whose tags="" contain the tag.
-   ?tag=protest in the URL pre-selects a filter. */
+/* Research page filter (sidebar): three groups, publication type (n-th section), topic and method (tags="").
+   An item shows when it matches all three choices. ?tag=protest in the URL pre-selects a topic or method. */
 (function () {
   var bar = document.querySelector('.filter-bar');
   if (!bar) return;
-  var items = Array.prototype.slice.call(document.querySelectorAll('[data-tags]'));
+  var main = document.querySelector('.rs-main') || document;
+  var sections = Array.prototype.slice.call(main.querySelectorAll('section.level2'));
+  var items = Array.prototype.slice.call(main.querySelectorAll('[data-tags]'));
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
+  var state = { type: 'all', topic: 'all', method: 'all' };
+  var has = function (el, t) { return el.getAttribute('data-tags').split(' ').indexOf(t) > -1; };
   buttons.forEach(function (b) {
-    var t = b.getAttribute('data-tag');
-    if (t === 'all') return;
-    var n = items.filter(function (el) { return el.getAttribute('data-tags').split(' ').indexOf(t) > -1; }).length;
+    var g = b.getAttribute('data-group'), t = b.getAttribute('data-tag');
+    if (t === 'all' || g === 'type') return;
+    var n = items.filter(function (el) { return has(el, t); }).length;
     b.insertAdjacentHTML('beforeend', ' <span class="count">' + n + '</span>');
   });
-  function apply(tag) {
-    buttons.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tag') === tag); });
+  function apply() {
+    buttons.forEach(function (b) { b.classList.toggle('on', state[b.getAttribute('data-group')] === b.getAttribute('data-tag')); });
     items.forEach(function (el) {
-      var show = tag === 'all' || el.getAttribute('data-tags').split(' ').indexOf(tag) > -1;
-      el.style.display = show ? '' : 'none';
+      var ok = (state.topic === 'all' || has(el, state.topic)) && (state.method === 'all' || has(el, state.method));
+      el.style.display = ok ? '' : 'none';
     });
-    document.querySelectorAll('section.level2').forEach(function (sec) {
+    sections.forEach(function (sec, i) {
       var own = sec.querySelectorAll('[data-tags]');
-      if (!own.length) return;
-      var visible = Array.prototype.some.call(own, function (el) { return el.style.display !== 'none'; });
-      sec.style.display = visible ? '' : 'none';
+      var typeOk = state.type === 'all' || state.type === String(i + 1);
+      var anyItem = !own.length || Array.prototype.some.call(own, function (el) { return el.style.display !== 'none'; });
+      sec.style.display = typeOk && anyItem ? '' : 'none';
     });
+    var empty = main.querySelector('.rs-empty');
+    if (!empty) { empty = document.createElement('p'); empty.className = 'rs-empty';
+      empty.textContent = document.documentElement.lang === 'de' ? 'Keine Einträge für diese Auswahl.' : 'Nothing matches this selection.';
+      main.appendChild(empty); }
+    empty.style.display = sections.some(function (sec) { return sec.style.display !== 'none'; }) ? 'none' : '';
     var url = new URL(location.href);
-    if (tag === 'all') url.searchParams.delete('tag'); else url.searchParams.set('tag', tag);
+    var tag = state.topic !== 'all' ? state.topic : (state.method !== 'all' ? state.method : null);
+    if (tag) url.searchParams.set('tag', tag); else url.searchParams.delete('tag');
     history.replaceState(null, '', url);
   }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-tag')); }); });
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { state[b.getAttribute('data-group')] = b.getAttribute('data-tag'); apply(); });
+  });
   var start = new URL(location.href).searchParams.get('tag');
-  if (start && bar.querySelector('[data-tag="' + start + '"]')) apply(start);
+  if (start) {
+    var sb = bar.querySelector('button[data-tag="' + start + '"]:not([data-group="type"])');
+    if (sb) { state[sb.getAttribute('data-group')] = start; apply(); }
+  }
+})();
+</script>
+<script>
+/* Hero grid as school paper (19 Dec, LB): one grid row = the x-height of the name,
+   a horizontal line on the baseline, the name's line height = two rows, so wrapped lines also sit on the grid. */
+(function () {
+  var h = document.querySelector('.hero h1'); if (!h) return;
+  var hero = h.closest('.hero');
+  function fit() {
+    var cs = getComputedStyle(h), fs = parseFloat(cs.fontSize);
+    var c = document.createElement('canvas').getContext('2d');
+    c.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily;
+    var xh = c.measureText('x').actualBoundingBoxAscent || fs * 0.53;
+    var gs = Math.round(xh * 10) / 10;
+    h.style.lineHeight = (2 * gs) + 'px';
+    var m = document.createElement('span');
+    m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    h.insertBefore(m, h.firstChild);
+    var base = m.getBoundingClientRect().top; m.remove();
+    var hr = hero.getBoundingClientRect(), hl = h.getBoundingClientRect();
+    var originY = hr.top + parseFloat(getComputedStyle(hero, '::before').top);
+    var originX = hr.left + parseFloat(getComputedStyle(hero, '::before').left);
+    hero.style.setProperty('--gs', gs + 'px');
+    hero.style.setProperty('--gy', (((base - originY) % gs) + gs) % gs + 'px');
+    hero.style.setProperty('--gx', (((hl.left - originX) % gs) + gs) % gs + 'px');
+    /* photo top = top edge of the capitals of the name (LB 19 Dec), only when photo sits beside the name */
+    var img = hero.querySelector('img');
+    if (img) {
+      img.style.marginTop = '0px';
+      var ir = img.getBoundingClientRect();
+      if (ir.right <= hl.left) {
+        var cap = c.measureText('H').actualBoundingBoxAscent || fs * 0.71;
+        img.style.marginTop = Math.max(0, (base - cap) - ir.top) + 'px';
+      } else { img.style.marginTop = ''; }
+    }
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+  window.addEventListener('resize', fit);
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
@@ -727,13 +768,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 Lennart Schürmann · <a href="../../../impressum.html">Impressum</a> · <a href="../../../privacy.html">Privacy</a></p>
+<p><a href="mailto:lennart.schuermann@eui.eu">lennart.schuermann@eui.eu</a> · <a href="https://orcid.org/0000-0002-2444-7486">ORCID</a> · <a href="https://scholar.google.com/citations?hl=en&amp;user=KMCTS4gAAAAJ">Google Scholar</a> · <a href="https://bsky.app/profile/lennartschuermann.bsky.social">Bluesky</a> · <a href="https://www.linkedin.com/in/lennart-schürmann-521802124/">LinkedIn</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built with <a href="https://quarto.org">Quarto</a></p>
+<p><a href="../../../impressum.html">Impressum</a> · <a href="../../../privacy.html">Privacy</a></p>
 </div>
   </div>
 </footer>
